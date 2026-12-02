@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<reservations>
+  <reservation id="R002" utilisateurId="U003" voyageId="V002">
+    <dateDepart>2027-05-10</dateDepart>
+    <nombrePlaces>1</nombrePlaces>
+    <montantTotal>250.00</montantTotal>
+    <statut>Confirmee</statut>
+    <dateReservation>2027-04-01</dateReservation>
+  </reservation>
+
+  <reservation id="R003" utilisateurId="U002" voyageId="V003">
+    <dateDepart>2027-07-10</dateDepart>
+    <nombrePlaces>4</nombrePlaces>
+    <montantTotal>2000.00</montantTotal>
+    <statut>Confirmee</statut>
+    <dateReservation>2026-05-22</dateReservation>
+  </reservation>
+
+  <reservation id="R004" utilisateurId="U007" voyageId="V004">
+    <dateDepart>2027-03-10</dateDepart>
+    <nombrePlaces>2</nombrePlaces>
+    <montantTotal>800.00</montantTotal>
+    <statut>Annulee</statut>
+    <dateReservation>2026-02-01</dateReservation>
+  </reservation>
+
+  <reservation id="R005" utilisateurId="U005" voyageId="V005">
+    <dateDepart>2027-09-20</dateDepart>
+    <nombrePlaces>3</nombrePlaces>
+    <montantTotal>2400.00</montantTotal>
+    <statut>Confirmee</statut>
+    <dateReservation>2026-07-15</dateReservation>
+  </reservation>
+
+  <reservation id="R006" utilisateurId="U010" voyageId="V006">
+    <dateDepart>2027-08-12</dateDepart>
+    <nombrePlaces>2</nombrePlaces>
+    <montantTotal>1200.00</montantTotal>
+    <statut>EnAttente</statut>
+    <dateReservation>2026-06-30</dateReservation>
+  </reservation>
+
+  <reservation id="R007" utilisateurId="U004" voyageId="V007">
+    <dateDepart>2027-06-25</dateDepart>
+    <nombrePlaces>5</nombrePlaces>
+    <montantTotal>1500.00</montantTotal>
+    <statut>Confirmee</statut>
+    <dateReservation>2026-05-10</dateReservation>
+  </reservation>
+
+  <reservation id="R008" utilisateurId="U006" voyageId="V008">
+    <dateDepart>2027-05-30</dateDepart>
+    <nombrePlaces>2</nombrePlaces>
+    <montantTotal>400.00</montantTotal>
+    <statut>Confirmee</statut>
+    <dateReservation>2026-04-15</dateReservation>
+  </reservation>
+
+  <reservation id="R009" utilisateurId="U008" voyageId="V007">
+    <dateDepart>2027-08-15</dateDepart>
+    <nombrePlaces>3</nombrePlaces>
+    <montantTotal>900.00</montantTotal>
+    <statut>EnAttente</statut>
+    <dateReservation>2026-06-11</dateReservation>
+  </reservation>
+
+  <reservation id="R010" utilisateurId="U009" voyageId="V001">
+    <dateDepart>2027-04-12</dateDepart>
+    <nombrePlaces>4</nombrePlaces>
+    <montantTotal>600.00</montantTotal>
+    <statut>Confirmee</statut>
+    <dateReservation>2026-03-01</dateReservation>
+  </reservation>
+</reservations>

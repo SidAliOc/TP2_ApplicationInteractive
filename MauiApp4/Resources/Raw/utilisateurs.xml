@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<utilisateurs>
+  <utilisateur id="U001">
+    <nom>Lavoie</nom>
+    <prenom>Sophie</prenom>
+    <courriel>sophie.lavoie@example.com</courriel>
+    <age>29</age>
+    <telephone>+1 514-123-4567</telephone>
+    <adresse>345 Rue Sherbrooke, Montréal, QC</adresse>
+    <motDePasse>sophie123!</motDePasse>
+  </utilisateur>
+
+  <utilisateur id="U002">
+    <nom>Tremblay</nom>
+    <prenom>Marc</prenom>
+    <courriel>marc.tremblay@example.com</courriel>
+    <age>35</age>
+    <telephone>+1 418-555-7890</telephone>
+    <adresse>1200 Avenue Cartier, Québec, QC</adresse>
+    <motDePasse>marc@tremblay</motDePasse>
+  </utilisateur>
+
+  <utilisateur id="U003">
+    <nom>Gagnon</nom>
+    <prenom>Émilie</prenom>
+    <courriel>emilie.gagnon@example.com</courriel>
+    <age>26</age>
+    <telephone>+1 450-222-3333</telephone>
+    <adresse>670 Boulevard Curé-Labelle, Laval, QC</adresse>
+    <motDePasse>Emi!9876</motDePasse>
+  </utilisateur>
+
+  <utilisateur id="U004">
+    <nom>Roy</nom>
+    <prenom>Jonathan</prenom>
+    <courriel>jonathan.roy@example.com</courriel>
+    <age>40</age>
+    <telephone>+1 613-876-5432</telephone>
+    <adresse>33 Rue Wellington, Ottawa, ON</adresse>
+    <motDePasse>JonR0y$2025</motDePasse>
+  </utilisateur>
+
+  <utilisateur id="U005">
+    <nom>Bouchard</nom>
+    <prenom>Camille</prenom>
+    <courriel>camille.bouchard@example.com</courriel>
+    <age>31</age>
+    <telephone>+1 581-432-8765</telephone>
+    <adresse>890 Rue St-Jean, Québec, QC</adresse>
+    <motDePasse>Bouchard*Pass</motDePasse>
+  </utilisateur>
+
+  <utilisateur id="U006">
+    <nom>Fortin</nom>
+    <prenom>Alexandre</prenom>
+    <courriel>alexandre.fortin@example.com</courriel>
+    <age>28</age>
+    <telephone>+1 514-999-1111</telephone>
+    <adresse>100 Rue Ste-Catherine, Montréal, QC</adresse>
+    <motDePasse>Alex987654</motDePasse>
+  </utilisateur>
+
+  <utilisateur id="U007">
+    <nom>Lemieux</nom>
+    <prenom>Julie</prenom>
+    <courriel>julie.lemieux@example.com</courriel>
+    <age>33</age>
+    <telephone>+1 819-765-4321</telephone>
+    <adresse>290 Boulevard des Laurentides, Gatineau, QC</adresse>
+    <motDePasse>JulieLem456</motDePasse>
+  </utilisateur>
+
+  <utilisateur id="U008">
+    <nom>Côté</nom>
+    <prenom>Maxime</prenom>
+    <courriel>maxime.cote@example.com</courriel>
+    <age>27</age>
+    <telephone>+1 450-654-9876</telephone>
+    <adresse>76 Chemin du Roy, Trois-Rivières, QC</adresse>
+    <motDePasse>MaxC0t3!23</motDePasse>
+  </utilisateur>
+
+  <utilisateur id="U009">
+    <nom>Morin</nom>
+    <prenom>Caroline</prenom>
+    <courriel>caroline.morin@example.com</courriel>
+    <age>30</age>
+    <telephone>+1 581-222-6543</telephone>
+    <adresse>567 Avenue Laurier, Québec, QC</adresse>
+    <motDePasse>CaroM%2025</motDePasse>
+  </utilisateur>
+
+  <utilisateur id="U010">
+    <nom>Dubois</nom>
+    <prenom>François</prenom>
+    <courriel>francois.dubois@example.com</courriel>
+    <age>45</age>
+    <telephone>+1 514-876-1234</telephone>
+    <adresse>1500 Boulevard René-Lévesque, Montréal, QC</adresse>
+    <motDePasse>Dubois!456</motDePasse>
+  </utilisateur>
+</utilisateurs>

@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<voyages>
+  <voyage id="V001" type="Culturel">
+    <destination>Montréal, Québec</destination>
+    <resume>Exploration de Montréal</resume>
+    <description>Découvrez la culture vibrante de Montréal.</description>
+    <dureeJours>3</dureeJours>
+    <prixParPersonne>150.00</prixParPersonne>
+    <image>https://www.travelalerts.ca/wp-content/uploads/2023/04/Shutterstock_2204271799-1-scaled-2.jpg</image>
+    <departs>
+      <depart date="2027-03-15" placesDisponibles="18" />
+      <depart date="2027-04-12" placesDisponibles="24" />
+    </departs>
+  </voyage>
+
+  <voyage id="V002" type="Culturel">
+    <destination>Québec, Québec</destination>
+    <resume>Découverte de Québec</resume>
+    <description>Visitez la vieille capitale avec son charme historique.</description>
+    <dureeJours>2</dureeJours>
+    <prixParPersonne>250.00</prixParPersonne>
+    <image>https://conciergerieduterroir.com/wp-content/uploads/2022/07/vieux-quebec-martin-laporte.jpg</image>
+    <departs>
+      <depart date="2027-05-10" placesDisponibles="8" />
+    </departs>
+  </voyage>
+
+  <voyage id="V003" type="Aventure">
+    <destination>Gaspésie, Québec</destination>
+    <resume>Aventure en Gaspésie</resume>
+    <description>Randonnée et découverte des paysages époustouflants.</description>
+    <dureeJours>5</dureeJours>
+    <prixParPersonne>500.00</prixParPersonne>
+    <image>https://images.radio-canada.ca/w_635,h_357/v1/ici-tele/16x9/tourisme-contre-nature-doc-humanite.jpg</image>
+    <departs>
+      <depart date="2027-07-10" placesDisponibles="12" />
+    </departs>
+  </voyage>
+
+  <voyage id="V004" type="Bien-être">
+    <destination>Laurentides, Québec</destination>
+    <resume>Séjour détente aux Laurentides</resume>
+    <description>Relaxation et nature dans les montagnes.</description>
+    <dureeJours>4</dureeJours>
+    <prixParPersonne>400.00</prixParPersonne>
+    <image>https://promorabais.com/cdn-cgi/image/f=auto,w=1024,h=576,q=85,sharpen=1,fit=cover/media/catalog/product/a/u/auberge_spa_beaux_reves_1920x1080_5__1.jpg</image>
+    <departs>
+      <depart date="2027-03-10" placesDisponibles="7" />
+    </departs>
+  </voyage>
+
+  <voyage id="V005" type="Aventure">
+    <destination>Banff, Alberta</destination>
+    <resume>Aventure dans les Rocheuses</resume>
+    <description>Expédition immersive dans les Rocheuses canadiennes.</description>
+    <dureeJours>7</dureeJours>
+    <prixParPersonne>800.00</prixParPersonne>
+    <image>https://www.guidesulysse.com/images/destinations/iStock-471926619.jpg</image>
+    <departs>
+      <depart date="2027-09-20" placesDisponibles="10" />
+    </departs>
+  </voyage>
+
+  <voyage id="V006" type="Culturel">
+    <destination>Vancouver, Colombie-Britannique</destination>
+    <resume>Exploration de Vancouver</resume>
+    <description>Beauté naturelle et culture urbaine.</description>
+    <dureeJours>3</dureeJours>
+    <prixParPersonne>600.00</prixParPersonne>
+    <image>https://commons.wikimedia.org/wiki/File:Skyline_of_Vancouver,_BC.jpg#/media/File:Skyline_of_Vancouver,_BC.jpg</image>
+    <departs>
+      <depart date="2027-08-12" placesDisponibles="8" />
+    </departs>
+  </voyage>
+
+  <voyage id="V007" type="Nature">
+    <destination>Niagara Falls, Ontario</destination>
+    <resume>Chutes du Niagara</resume>
+    <description>Admirez l'une des merveilles naturelles du monde.</description>
+    <dureeJours>2</dureeJours>
+    <prixParPersonne>300.00</prixParPersonne>
+    <image>https://upload.wikimedia.org/wikipedia/commons/a/ab/3Falls_Niagara.jpg</image>
+    <departs>
+      <depart date="2027-06-25" placesDisponibles="20" />
+      <depart date="2027-08-15" placesDisponibles="20" />
+      <depart date="2027-12-26" placesDisponibles="20" />
+    </departs>
+  </voyage>
+
+  <voyage id="V008" type="Culturel">
+    <destination>Ottawa, Ontario</destination>
+    <resume>Séjour à Ottawa</resume>
+    <description>Découvrez la capitale canadienne et ses institutions.</description>
+    <dureeJours>2</dureeJours>
+    <prixParPersonne>200.00</prixParPersonne>
+    <image>https://upload.wikimedia.org/wikipedia/commons/2/22/Parliament-Ottawa.jpg</image>
+    <departs>
+      <depart date="2027-05-30" placesDisponibles="12" />
+    </departs>
+  </voyage>
+</voyages>
