@@ -1,6 +1,6 @@
 using Foundation;
 
-namespace MauiApp4
+namespace AgenceTouristique.Maui
 {
     [Register("SceneDelegate")]
     public class SceneDelegate : MauiUISceneDelegate

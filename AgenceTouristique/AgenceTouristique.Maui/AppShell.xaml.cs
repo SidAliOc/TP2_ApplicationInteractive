@@ -1,10 +1,14 @@
-﻿namespace MauiApp4
+using AgenceTouristique.Maui.Views;
+
+namespace AgenceTouristique.Maui;
+
+public partial class AppShell : Shell
 {
-    public partial class AppShell : Shell
+    public AppShell()
     {
-        public AppShell()
-        {
-            InitializeComponent();
-        }
+        InitializeComponent();
+
+        // Pages ouvertes par GoToAsync (hors hiérarchie du Shell)
+        Routing.RegisterRoute("InscriptionPage", typeof(InscriptionPage));
     }
 }

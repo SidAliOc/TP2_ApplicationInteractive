@@ -1,10 +1,12 @@
-﻿namespace MauiApp4;
+namespace AgenceTouristique.Maui;
 
 public partial class App : Application
 {
-    public App(View view)
+    public App()
     {
         InitializeComponent();
-        MainPage = new NavigationPage(view);
     }
+
+    protected override Window CreateWindow(IActivationState? activationState)
+        => new Window(new AppShell());
 }

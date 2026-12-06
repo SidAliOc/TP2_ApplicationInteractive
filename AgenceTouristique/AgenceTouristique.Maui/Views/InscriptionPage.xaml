@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="AgenceTouristique.Maui.Views.InscriptionPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Créer un compte">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="12" Padding="30" MaximumWidthRequest="520">
+
+            <Entry Placeholder="Nom" Text="{Binding Nom}" />
+            <Entry Placeholder="Prénom" Text="{Binding Prenom}" />
+            <Entry Placeholder="Courriel" Keyboard="Email" Text="{Binding Courriel}" />
+            <Entry Placeholder="Âge (18 ans minimum)" Keyboard="Numeric" Text="{Binding AgeTexte}" />
+            <Entry Placeholder="Téléphone" Keyboard="Telephone" Text="{Binding Telephone}" />
+            <Entry Placeholder="Adresse" Text="{Binding Adresse}" />
+            <Entry Placeholder="Mot de passe" IsPassword="True" Text="{Binding MotDePasse}" />
+            <Entry Placeholder="Confirmer le mot de passe" IsPassword="True"
+                   Text="{Binding ConfirmationMotDePasse}" />
+
+            <Label Text="{Binding MessageErreur}" TextColor="Red"
+                   IsVisible="{Binding ADesErreurs}" />
+
+            <ActivityIndicator IsRunning="{Binding EstOccupe}" IsVisible="{Binding EstOccupe}" />
+
+            <Button Text="Créer le compte" Command="{Binding CreerCompteCommand}" />
+            <Button Text="Annuler" Command="{Binding AnnulerCommand}"
+                    BackgroundColor="Transparent" TextColor="{StaticResource Primary}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

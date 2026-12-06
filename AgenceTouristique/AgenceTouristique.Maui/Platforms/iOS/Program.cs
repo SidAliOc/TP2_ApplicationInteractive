@@ -1,7 +1,7 @@
 ﻿using ObjCRuntime;
 using UIKit;
 
-namespace MauiApp4
+namespace AgenceTouristique.Maui
 {
     public class Program
     {

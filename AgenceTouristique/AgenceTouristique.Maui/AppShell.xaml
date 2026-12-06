@@ -1,14 +1,20 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <Shell
-    x:Class="MauiApp4.AppShell"
+    x:Class="AgenceTouristique.Maui.AppShell"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:local="clr-namespace:MauiApp4"
-    Title="MauiApp4">
+    xmlns:views="clr-namespace:AgenceTouristique.Maui.Views"
+    Title="Agence touristique"
+    FlyoutBehavior="Disabled">
 
     <ShellContent
-        Title="Home"
-        ContentTemplate="{DataTemplate local:View}"
-        Route="View" />
+        Title="Connexion"
+        ContentTemplate="{DataTemplate views:ConnexionPage}"
+        Route="ConnexionPage" />
+
+    <ShellContent
+        Title="Voyages"
+        ContentTemplate="{DataTemplate views:VoyagesPage}"
+        Route="VoyagesPage" />
 
 </Shell>

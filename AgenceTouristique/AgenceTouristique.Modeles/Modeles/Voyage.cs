@@ -1,61 +1,40 @@
-﻿using System.ComponentModel;
-using System.Runtime.CompilerServices;
-namespace GestionVoyages.Modeles;
+namespace AgenceTouristique.Modeles.Modeles;
 
-public class Voyage : INotifyPropertyChanged
+public class Voyage : ObjetObservable
 {
-    private int _id;
+    private string _id = string.Empty;
+    private string _type = string.Empty;
     private string _destination = string.Empty;
-    private decimal _prix;
-    private int _nombrePlaces;
-    public int Id
+    private string _resume = string.Empty;
+    private string _description = string.Empty;
+    private int _dureeJours;
+    private decimal _prixParPersonne;
+    private string _image = string.Empty;
+
+    public string Id { get => _id; set => Modifier(ref _id, value); }
+    public string Type { get => _type; set => Modifier(ref _type, value); }
+    public string Destination { get => _destination; set => Modifier(ref _destination, value); }
+    public string Resume { get => _resume; set => Modifier(ref _resume, value); }
+    public string Description { get => _description; set => Modifier(ref _description, value); }
+    public int DureeJours { get => _dureeJours; set => Modifier(ref _dureeJours, value); }
+
+    public decimal PrixParPersonne
     {
-        get => _id;
-        set
-        {
-            if (_id == value) return;
-            _id = value;
-            OnPropertyChanged();
-        }
+        get => _prixParPersonne;
+        set { if (Modifier(ref _prixParPersonne, value)) OnPropertyChanged(nameof(PrixAffiche)); }
     }
-    public string Destination
-    {
-        get => _destination;
-        set
-        {
-            if (_destination == value) return;
-            _destination = value;
-            OnPropertyChanged();
-        }
-    }
-    public decimal Prix
-    {
-        get => _prix;
-        set
-        {
-            if (_prix == value) return;
-            _prix = value;
-            OnPropertyChanged();
-            // On met aussi à jour RevenuPotentiel => Prix * NombrePlaces;
-            // qui est calculé avec Prix et NombrePlaces
-            OnPropertyChanged(nameof(RevenuPotentiel));
-        }
-    }
-    public int NombrePlaces
-    {
-        get => _nombrePlaces;
-        set
-        {
-            if (_nombrePlaces == value) return;
-            _nombrePlaces = value;
-            OnPropertyChanged();
-            OnPropertyChanged(nameof(RevenuPotentiel));
-        }
-    }
-    public decimal RevenuPotentiel => Prix * NombrePlaces;
-    public event PropertyChangedEventHandler? PropertyChanged;
-    protected void OnPropertyChanged([CallerMemberName] string? nomPropriete = null)
-    {
-        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nomPropriete));
-    }
+
+    /// <summary>Nom du fichier ou URL de l'image.</summary>
+    public string Image { get => _image; set => Modifier(ref _image, value); }
+
+    public List<DepartVoyage> Departs { get; set; } = new();
+
+    public string PrixAffiche => $"{PrixParPersonne:0.00} $ / pers.";
+
+    /// <summary>Le départ futur le plus proche, ou null s'il n'y en a aucun (page détail).</summary>
+    public DepartVoyage? ProchainDepartFutur(DateTime maintenant)
+        => Departs.Where(d => d.EstFutur(maintenant)).OrderBy(d => d.Date).FirstOrDefault();
+
+    public bool ADepartLe(DateTime date)
+        => Departs.Any(d => d.Date.Date == date.Date);
 }

@@ -1,7 +1,7 @@
 ﻿using Android.App;
 using Android.Runtime;
 
-namespace MauiApp4
+namespace AgenceTouristique.Maui
 {
     [Application]
     public class MainApplication : MauiApplication
