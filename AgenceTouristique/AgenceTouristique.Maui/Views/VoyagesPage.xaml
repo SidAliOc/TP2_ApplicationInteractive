@@ -4,6 +4,69 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     Title="Voyages">
-    <!-- Page temporaire : remplacée à l'étape 3 (liste, recherche, filtres) -->
-    <Label Text="Connexion réussie. Liste des voyages à venir." HorizontalOptions="Center" VerticalOptions="Center" />
+
+    <Grid RowDefinitions="Auto,*">
+
+        <ActivityIndicator Grid.Row="0" IsRunning="{Binding EstOccupe}" IsVisible="{Binding EstOccupe}" />
+
+        <CollectionView Grid.Row="1"
+                        ItemsSource="{Binding Voyages}"
+                        SelectionMode="Single"
+                        SelectedItem="{Binding VoyageSelectionne, Mode=TwoWay}"
+                        SelectionChangedCommand="{Binding OuvrirDetailCommand}"
+                        SelectionChangedCommandParameter="{Binding Source={RelativeSource Self}, Path=SelectedItem}">
+
+            <!-- Critères de recherche : défilent avec la liste pour garder de la place sur téléphone -->
+            <CollectionView.Header>
+                <VerticalStackLayout Padding="16" Spacing="10">
+                    <Entry Placeholder="Destination" Text="{Binding Destination}" />
+
+                    <Picker Title="Type de voyage"
+                            ItemsSource="{Binding TypesDisponibles}"
+                            SelectedItem="{Binding TypeSelectionne, Mode=TwoWay}" />
+
+                    <Entry Placeholder="Budget maximal par personne ($)" Keyboard="Numeric"
+                           Text="{Binding BudgetMaximal}" />
+
+                    <HorizontalStackLayout Spacing="10">
+                        <Switch IsToggled="{Binding FiltrerParDate}" VerticalOptions="Center" />
+                        <Label Text="Départ le :" VerticalOptions="Center" />
+                        <DatePicker Date="{Binding DateDepart}" IsEnabled="{Binding FiltrerParDate}" />
+                    </HorizontalStackLayout>
+
+                    <Label Text="{Binding MessageErreur}" TextColor="Red" IsVisible="{Binding ADesErreurs}" />
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <Button Grid.Column="0" Text="Rechercher" Command="{Binding RechercherCommand}" />
+                        <Button Grid.Column="1" Text="Réinitialiser" Command="{Binding ReinitialiserCommand}"
+                                BackgroundColor="Transparent" TextColor="{StaticResource Primary}" />
+                    </Grid>
+
+                    <Label Text="{Binding ResumeResultats}" FontAttributes="Italic" />
+                </VerticalStackLayout>
+            </CollectionView.Header>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border Margin="16,6" Padding="10" StrokeThickness="1" Stroke="LightGray">
+                        <Grid ColumnDefinitions="110,*" ColumnSpacing="12">
+                            <Image Grid.Column="0" Source="{Binding Image}" Aspect="AspectFill"
+                                   HeightRequest="90" WidthRequest="110" />
+                            <VerticalStackLayout Grid.Column="1" Spacing="2">
+                                <Label Text="{Binding Destination}" FontSize="18" FontAttributes="Bold" />
+                                <Label Text="{Binding Type}" TextColor="{StaticResource Primary}" />
+                                <Label Text="{Binding Resume}" LineBreakMode="TailTruncation" MaxLines="2" />
+                                <Label Text="{Binding PrixAffiche}" FontAttributes="Bold" />
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+            <CollectionView.EmptyView>
+                <Label Text="Aucun voyage ne correspond à votre recherche."
+                       HorizontalOptions="Center" Margin="0,30" />
+            </CollectionView.EmptyView>
+        </CollectionView>
+    </Grid>
 </ContentPage>

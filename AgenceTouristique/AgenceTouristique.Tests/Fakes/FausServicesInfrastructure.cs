@@ -6,11 +6,13 @@ namespace AgenceTouristique.Tests.Fakes;
 public class FausseNavigation : INavigationService
 {
     public List<string> Routes { get; } = new();
+    public List<IDictionary<string, object>?> Parametres { get; } = new();
     public int NbRetours { get; private set; }
 
     public Task AllerAsync(string route, IDictionary<string, object>? parametres = null)
     {
         Routes.Add(route);
+        Parametres.Add(parametres);
         return Task.CompletedTask;
     }
 

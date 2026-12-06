@@ -33,6 +33,7 @@ public static class MauiProgram
         // ViewModels et pages
         builder.Services.AddTransient<ConnexionViewModel>();
         builder.Services.AddTransient<InscriptionViewModel>();
+        builder.Services.AddTransient<VoyagesViewModel>();
         builder.Services.AddTransient<ConnexionPage>();
         builder.Services.AddTransient<InscriptionPage>();
         builder.Services.AddTransient<VoyagesPage>();
