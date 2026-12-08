@@ -5,13 +5,13 @@ Application .NET MAUI (C#) en architecture MVVM, sans framework MVVM. Persistanc
 **Équipe :** _(noms et matricules)_  
 **Dépôt Git :** _(adresse)_
 
-## Démarrer
+# Démarrer
 1. Ouvrir `AgenceTouristique/AgenceTouristique.slnx` dans Visual Studio 2026 (charge de travail .NET MAUI installée).
 2. Projet de démarrage : `AgenceTouristique.Maui` (Windows Machine ou émulateur Android).
-3. Compte de démonstration : `marie@example.com` / `Demo123!` (voir `Resources/Raw/Data/utilisateurs.xml`).
+3. Compte de démonstration : `qwerty@example.com` / `sidali12` (voir `Resources/Raw/Data/utilisateurs.xml`).
 4. Tests : *Test > Exécuter tous les tests* (projet `AgenceTouristique.Tests`).
 
-## Structure
+# Structure
 ```
 AgenceTouristique.Modeles      Modèles, interfaces de services, lecture/écriture XML (aucune référence MAUI)
 AgenceTouristique.ViewModeles  BaseViewModel, Commande, CommandeAsynchrone, ViewModels   -> Modèles
@@ -19,12 +19,12 @@ AgenceTouristique.Maui         Pages XAML, services XML (FileSystem), DI        
 AgenceTouristique.Tests        NUnit                                                       -> Modèles, ViewModeles
 ```
 
-## Données XML
+# Données XML
 Les fichiers de `Resources/Raw/Data` sont en lecture seule (dans le paquet). Au premier démarrage,
 chaque fichier est copié dans `FileSystem.AppDataDirectory`; toutes les lectures/écritures utilisent cette copie.
 Pour repartir des données initiales, désinstaller l'application ou supprimer les fichiers de ce dossier.
 
-## État d'avancement
+# État d'avancement
 - [x] Étape 1 : structure de la solution, modèles, interfaces, XML, services, commandes
 - [x] Étape 2 : connexion + inscription (ViewModels, pages XAML, navigation Shell, tests)
 - [x] Étape 3a : liste des voyages, recherche et filtres (VoyagesViewModel, VoyagesPage, tests)
