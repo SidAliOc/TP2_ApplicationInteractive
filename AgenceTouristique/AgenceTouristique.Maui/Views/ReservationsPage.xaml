@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="AgenceTouristique.Maui.Views.ReservationsPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:AgenceTouristique.ViewModeles;assembly=AgenceTouristique.ViewModeles"
+    Title="Mes réservations">
+
+    <Grid RowDefinitions="Auto,Auto,*">
+
+        <ActivityIndicator Grid.Row="0" IsRunning="{Binding EstOccupe}" IsVisible="{Binding EstOccupe}" />
+
+        <Label Grid.Row="1" Margin="16,8" Text="{Binding MessageErreur}" TextColor="Red"
+               IsVisible="{Binding ADesErreurs}" />
+
+        <CollectionView Grid.Row="2" ItemsSource="{Binding Reservations}" SelectionMode="None">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border Margin="16,6" Padding="12">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="{Binding Destination}" FontSize="18" FontAttributes="Bold" />
+                            <Label Text="{Binding DateDepart, StringFormat='Départ : {0:yyyy-MM-dd}'}" />
+                            <Label Text="{Binding NombrePlaces, StringFormat='Places : {0}'}" />
+                            <Label Text="{Binding MontantTotal, StringFormat='Total : {0:0.00} $'}" FontAttributes="Bold" />
+                            <Label Text="{Binding StatutAffiche, StringFormat='Statut : {0}'}"
+                                   TextColor="{StaticResource Primary}" />
+
+                            <!-- La commande est dans le ViewModel de la page, pas dans la Reservation de la ligne.
+                                 Le bouton se désactive tout seul via CanExecute (RG08, RG09). -->
+                            <Button Text="Annuler la réservation" Margin="0,6,0,0"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:ReservationsViewModel}}, Path=AnnulerReservationCommand}"
+                                    CommandParameter="{Binding .}" />
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+            <CollectionView.EmptyView>
+                <Label Text="Vous n'avez aucune réservation."
+                       HorizontalOptions="Center" Margin="0,30" />
+            </CollectionView.EmptyView>
+        </CollectionView>
+    </Grid>
+</ContentPage>

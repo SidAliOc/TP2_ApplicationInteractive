@@ -2,8 +2,8 @@
 
 Application .NET MAUI (C#) en architecture MVVM, sans framework MVVM. Persistance dans des fichiers XML locaux.
 
-**Équipe :** _(noms et matricules)_  
-**Dépôt Git :** _(adresse)_
+Équipe : Sid Ali Ouchiha 2546798 
+Dépôt Git : https://github.com/SidAliOc/TP2_ApplicationInteractive.git
 
 # Démarrer
 1. Ouvrir `AgenceTouristique/AgenceTouristique.slnx` dans Visual Studio 2026 (charge de travail .NET MAUI installée).
@@ -29,5 +29,5 @@ Pour repartir des données initiales, désinstaller l'application ou supprimer l
 - [x] Étape 2 : connexion + inscription (ViewModels, pages XAML, navigation Shell, tests)
 - [x] Étape 3a : liste des voyages, recherche et filtres (VoyagesViewModel, VoyagesPage, tests)
 - [x] Étape 3b : détail + réservation (DetailVoyageViewModel, DetailVoyagePage, tests)
-- [ ] Étape 4 : historique et annulation
+- [X] Étape 4 : historique et annulation
 - [ ] Étape 5 : pages XAML, navigation Shell, tests, vérification Windows/Android

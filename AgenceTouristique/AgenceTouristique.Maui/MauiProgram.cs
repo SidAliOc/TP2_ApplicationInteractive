@@ -35,10 +35,12 @@ public static class MauiProgram
         builder.Services.AddTransient<InscriptionViewModel>();
         builder.Services.AddTransient<VoyagesViewModel>();
         builder.Services.AddTransient<DetailVoyageViewModel>();
+        builder.Services.AddTransient<ReservationsViewModel>();
         builder.Services.AddTransient<ConnexionPage>();
         builder.Services.AddTransient<InscriptionPage>();
         builder.Services.AddTransient<VoyagesPage>();
         builder.Services.AddTransient<DetailVoyagePage>();
+        builder.Services.AddTransient<ReservationsPage>();
 
 #if DEBUG
         builder.Logging.AddDebug();

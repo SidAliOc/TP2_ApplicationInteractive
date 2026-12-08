@@ -12,9 +12,18 @@
         ContentTemplate="{DataTemplate views:ConnexionPage}"
         Route="ConnexionPage" />
 
-    <ShellContent
-        Title="Voyages"
-        ContentTemplate="{DataTemplate views:VoyagesPage}"
-        Route="VoyagesPage" />
+    <!-- Après la connexion : deux onglets (Voyages, Mes réservations).
+         Pas de Route sur le TabBar : "//VoyagesPage" reste valide. -->
+    <TabBar>
+        <ShellContent
+            Title="Voyages"
+            ContentTemplate="{DataTemplate views:VoyagesPage}"
+            Route="VoyagesPage" />
+
+        <ShellContent
+            Title="Mes réservations"
+            ContentTemplate="{DataTemplate views:ReservationsPage}"
+            Route="ReservationsPage" />
+    </TabBar>
 
 </Shell>
