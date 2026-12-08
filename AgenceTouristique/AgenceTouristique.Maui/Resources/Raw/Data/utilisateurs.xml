@@ -9,7 +9,6 @@
     <adresse>345 Rue Sherbrooke, Montréal, QC</adresse>
     <motDePasse>sophie123!</motDePasse>
   </utilisateur>
-
   <utilisateur id="U002">
     <nom>Tremblay</nom>
     <prenom>Marc</prenom>
@@ -19,7 +18,6 @@
     <adresse>1200 Avenue Cartier, Québec, QC</adresse>
     <motDePasse>marc@tremblay</motDePasse>
   </utilisateur>
-
   <utilisateur id="U003">
     <nom>Gagnon</nom>
     <prenom>Émilie</prenom>
@@ -29,7 +27,6 @@
     <adresse>670 Boulevard Curé-Labelle, Laval, QC</adresse>
     <motDePasse>Emi!9876</motDePasse>
   </utilisateur>
-
   <utilisateur id="U004">
     <nom>Roy</nom>
     <prenom>Jonathan</prenom>
@@ -39,7 +36,6 @@
     <adresse>33 Rue Wellington, Ottawa, ON</adresse>
     <motDePasse>JonR0y$2025</motDePasse>
   </utilisateur>
-
   <utilisateur id="U005">
     <nom>Bouchard</nom>
     <prenom>Camille</prenom>
@@ -49,7 +45,6 @@
     <adresse>890 Rue St-Jean, Québec, QC</adresse>
     <motDePasse>Bouchard*Pass</motDePasse>
   </utilisateur>
-
   <utilisateur id="U006">
     <nom>Fortin</nom>
     <prenom>Alexandre</prenom>
@@ -59,7 +54,6 @@
     <adresse>100 Rue Ste-Catherine, Montréal, QC</adresse>
     <motDePasse>Alex987654</motDePasse>
   </utilisateur>
-
   <utilisateur id="U007">
     <nom>Lemieux</nom>
     <prenom>Julie</prenom>
@@ -69,7 +63,6 @@
     <adresse>290 Boulevard des Laurentides, Gatineau, QC</adresse>
     <motDePasse>JulieLem456</motDePasse>
   </utilisateur>
-
   <utilisateur id="U008">
     <nom>Côté</nom>
     <prenom>Maxime</prenom>
@@ -79,7 +72,6 @@
     <adresse>76 Chemin du Roy, Trois-Rivières, QC</adresse>
     <motDePasse>MaxC0t3!23</motDePasse>
   </utilisateur>
-
   <utilisateur id="U009">
     <nom>Morin</nom>
     <prenom>Caroline</prenom>
@@ -89,7 +81,6 @@
     <adresse>567 Avenue Laurier, Québec, QC</adresse>
     <motDePasse>CaroM%2025</motDePasse>
   </utilisateur>
-
   <utilisateur id="U010">
     <nom>Dubois</nom>
     <prenom>François</prenom>
@@ -98,5 +89,14 @@
     <telephone>+1 514-876-1234</telephone>
     <adresse>1500 Boulevard René-Lévesque, Montréal, QC</adresse>
     <motDePasse>Dubois!456</motDePasse>
+  </utilisateur>
+  <utilisateur id="U011">
+    <nom>Sid Ali</nom>
+    <prenom>Ouchiha</prenom>
+    <courriel>qwerty@gmail.com</courriel>
+    <age>18</age>
+    <telephone>123-456-5678</telephone>
+    <adresse>123 rue holmes</adresse>
+    <motDePasse>sidali12</motDePasse>
   </utilisateur>
 </utilisateurs>

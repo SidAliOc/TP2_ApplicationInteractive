@@ -1,19 +1,32 @@
+using System.Runtime.CompilerServices;
 using System.Text;
 using AgenceTouristique.Modeles.Xml;
 
 namespace AgenceTouristique.Maui.Services;
 
 /// <summary>
-/// Accès aux fichiers XML : copie initiale depuis le paquet (lecture seule)
-/// vers FileSystem.AppDataDirectory (modifiable), puis lecture/écriture de cette copie.
-/// Aucun chemin absolu : fonctionne sous Windows et Android.
+/// Windows : lit/écrit directement les XML du projet (Resources/Raw/Data), un seul fichier par entité.
+/// Autres plateformes (Android) : copie initiale dans AppDataDirectory, car le projet n'y est pas accessible.
 /// </summary>
 internal static class StockageXml
 {
     private const string DossierPaquet = "Data";
 
+#if WINDOWS
+    // [CallerFilePath] = chemin de CE fichier .cs au moment de la compilation (aucun chemin écrit en dur)
+    private static string DossierSource([CallerFilePath] string cheminSource = "")
+        => Path.GetFullPath(Path.Combine(
+            Path.GetDirectoryName(cheminSource)!, "..", "Resources", "Raw", "Data"));
+#endif
+
     public static string Chemin(string nomFichier)
-        => Path.Combine(FileSystem.AppDataDirectory, nomFichier);
+    {
+#if WINDOWS
+        return Path.Combine(DossierSource(), nomFichier);
+#else
+        return Path.Combine(FileSystem.AppDataDirectory, nomFichier);
+#endif
+    }
 
     public static async Task<string> LireAsync(string nomFichier)
     {
