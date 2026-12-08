@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="AgenceTouristique.Maui.Views.DetailVoyagePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Détail du voyage">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="10">
+
+            <ActivityIndicator IsRunning="{Binding EstOccupe}" IsVisible="{Binding EstOccupe}" />
+
+            <Image Source="{Binding Voyage.Image}" Aspect="AspectFill" HeightRequest="200" />
+            <Label Text="{Binding Voyage.Destination}" FontSize="24" FontAttributes="Bold" />
+            <Label Text="{Binding Voyage.Type}" TextColor="{StaticResource Primary}" />
+            <Label Text="{Binding Voyage.DureeJours, StringFormat='Durée : {0} jour(s)'}" />
+            <Label Text="{Binding Voyage.Description}" />
+            <Label Text="{Binding Voyage.PrixAffiche}" FontAttributes="Bold" FontSize="18" />
+
+            <BoxView HeightRequest="1" Color="LightGray" />
+
+            <Label Text="Départ" FontAttributes="Bold" />
+            <Picker Title="Choisir un départ"
+                    ItemsSource="{Binding DepartsFuturs}"
+                    ItemDisplayBinding="{Binding Date, StringFormat='{0:yyyy-MM-dd}'}"
+                    SelectedItem="{Binding DepartSelectionne, Mode=TwoWay}" />
+            <Label Text="{Binding PlacesDisponibles, StringFormat='Places disponibles : {0}'}" />
+            <Label Text="Aucun départ à venir pour ce voyage." TextColor="Red" IsVisible="{Binding AucunDepartFutur}" />
+            <Label Text="Aucune place disponible pour ce départ." TextColor="Red" IsVisible="{Binding AucunePlaceDisponible}" />
+
+            <Label Text="Nombre de places" FontAttributes="Bold" />
+            <Entry Keyboard="Numeric" Text="{Binding QuantiteTexte}" />
+
+            <Label Text="{Binding MontantTotalAffiche, StringFormat='Total : {0}'}" FontSize="20" FontAttributes="Bold" />
+
+            <Label Text="{Binding MessageErreur}" TextColor="Red" IsVisible="{Binding ADesErreurs}" />
+
+            <Button Text="Réserver" Command="{Binding ReserverCommand}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

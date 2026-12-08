@@ -10,5 +10,6 @@ public partial class AppShell : Shell
 
         // Pages ouvertes par GoToAsync (hors hiérarchie du Shell)
         Routing.RegisterRoute("InscriptionPage", typeof(InscriptionPage));
+        Routing.RegisterRoute("DetailVoyagePage", typeof(DetailVoyagePage));
     }
 }

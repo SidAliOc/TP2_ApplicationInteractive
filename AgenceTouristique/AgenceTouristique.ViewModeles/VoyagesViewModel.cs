@@ -120,7 +120,7 @@ public class VoyagesViewModel : BaseViewModel
         }
         catch (Exception)
         {
-            // Tant que la route DetailVoyagePage n'est pas enregistrée (étape suivante), Shell lève une exception.
+            // Shell lève une exception si la route est inconnue ou si la navigation échoue.
             MessageErreur = "Impossible d'ouvrir le détail du voyage.";
         }
         finally
