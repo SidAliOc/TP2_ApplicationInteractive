@@ -1,5 +1,8 @@
 namespace AgenceTouristique.Modeles.Modeles;
 
+/// <summary>
+/// Réservation faite par un utilisateur pour un départ précis d'un voyage (places, montant, statut).
+/// </summary>
 public class Reservation : ObjetObservable
 {
     private string _id = string.Empty;
@@ -39,7 +42,9 @@ public class Reservation : ObjetObservable
         _ => "En attente"
     };
 
-    /// <summary>RG08 et RG09 : confirmée et départ futur.</summary>
+    /// <summary>
+    /// Une réservation peut être annulée seulement si elle est confirmée et que le départ est à venir (RG08, RG09).
+    /// </summary>
     public bool EstAnnulable(DateTime maintenant)
         => Statut == StatutReservation.Confirmee && DateDepart.Date > maintenant.Date;
 }

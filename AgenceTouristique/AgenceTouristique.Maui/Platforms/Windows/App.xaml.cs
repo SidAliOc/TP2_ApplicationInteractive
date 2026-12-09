@@ -6,19 +6,21 @@
 namespace AgenceTouristique.Maui.WinUI
 {
     /// <summary>
-    /// Provides application-specific behavior to supplement the default Application class.
+    /// Point de départ de l'application MAUI.
     /// </summary>
     public partial class App : MauiWinUIApplication
     {
         /// <summary>
-        /// Initializes the singleton application object.  This is the first line of authored code
-        /// executed, and as such is the logical equivalent of main() or WinMain().
+        /// Initialise les ressources définies dans App.xaml.
         /// </summary>
         public App()
         {
             this.InitializeComponent();
         }
 
+        /// <summary>
+        /// Construit l'application MAUI en appelant la configuration commune de MauiProgram.
+        /// </summary>
         protected override MauiApp CreateMauiApp() => MauiProgram.CreateMauiApp();
     }
 

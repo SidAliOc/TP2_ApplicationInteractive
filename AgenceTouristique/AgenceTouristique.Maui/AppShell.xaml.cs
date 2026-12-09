@@ -2,8 +2,14 @@ using AgenceTouristique.Maui.Views;
 
 namespace AgenceTouristique.Maui;
 
+/// <summary>
+/// Structure de navigation de l'application.
+/// </summary>
 public partial class AppShell : Shell
 {
+    /// <summary>
+    /// Initialise le Shell et enregistre les routes des pages ouvertes par GoToAsync.
+    /// </summary>
     public AppShell()
     {
         InitializeComponent();

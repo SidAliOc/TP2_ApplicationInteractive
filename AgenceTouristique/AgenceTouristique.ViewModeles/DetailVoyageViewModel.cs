@@ -8,6 +8,9 @@ using AgenceTouristique.ViewModeles.Services;
 
 namespace AgenceTouristique.ViewModeles;
 
+/// <summary>
+/// Logique de la page de détail : affiche un voyage, ses départs, calcule le montant et effectue la réservation.
+/// </summary>
 public class DetailVoyageViewModel : BaseViewModel
 {
     private readonly IVoyageService _voyages;
@@ -21,6 +24,9 @@ public class DetailVoyageViewModel : BaseViewModel
     private DepartVoyage? _departSelectionne;
     private string _quantiteTexte = "1";
 
+    /// <summary>
+    /// Reçoit les services et crée les commandes. Le paramètre maintenant permet de fixer l'heure dans les tests.
+    /// </summary>
     /// <param name="maintenant">Horloge injectable pour les tests (par défaut : DateTime.Now).</param>
     public DetailVoyageViewModel(IVoyageService voyages, IReservationService reservations,
         ISessionService session, IDialogueService dialogue, Func<DateTime>? maintenant = null)
@@ -88,9 +94,15 @@ public class DetailVoyageViewModel : BaseViewModel
     public CommandeAsynchrone ChargerCommand { get; }
     public CommandeAsynchrone ReserverCommand { get; }
 
+    /// <summary>
+    /// Montant total = prix par personne multiplié par le nombre de places (RG05).
+    /// </summary>
     public static decimal CalculerMontant(decimal prixParPersonne, int nombrePlaces)
         => prixParPersonne * nombrePlaces;
 
+    /// <summary>
+    /// Charge le voyage demandé, garde les départs futurs et sélectionne le plus proche.
+    /// </summary>
     private async Task ChargerAsync()
     {
         MessageErreur = string.Empty;
@@ -124,12 +136,20 @@ public class DetailVoyageViewModel : BaseViewModel
         }
     }
 
+    /// <summary>
+    /// Le bouton Réserver est actif seulement si un voyage et un départ non complet sont choisis.
+    /// </summary>
     private bool PeutReserver() => Voyage is not null && DepartSelectionne is { EstComplet: false };
 
+    /// <summary>
+    /// Valide la demande, crée la réservation, retire les places et enregistre les deux fichiers.
+    /// En cas d'erreur, les places sont restaurées.
+    /// </summary>
     private async Task ReserverAsync()
     {
         MessageErreur = string.Empty;
 
+        // Étape 1 : on valide avant de modifier quoi que ce soit.
         string? erreur = Valider(out int quantite);
         if (erreur is not null)
         {
@@ -140,12 +160,14 @@ public class DetailVoyageViewModel : BaseViewModel
         Voyage voyage = Voyage!;
         DepartVoyage depart = DepartSelectionne!;
         Utilisateur utilisateur = _session.UtilisateurCourant!;
+        // On garde l'ancien nombre de places pour pouvoir revenir en arrière.
         int placesAvant = depart.PlacesDisponibles;
         bool voyagesEnregistres = false;
 
         try
         {
             EstOccupe = true;
+            // Étape 2 : on charge les réservations et on ajoute la nouvelle.
             List<Reservation> reservations = await _reservations.ChargerAsync();
             reservations.Add(new Reservation
             {
@@ -187,7 +209,9 @@ public class DetailVoyageViewModel : BaseViewModel
         }
     }
 
-    /// <summary>RG03 et RG04. Renvoie null si la réservation est permise.</summary>
+    /// <summary>
+    /// Vérifie la connexion, le départ et la quantité (RG03, RG04). Retourne le message d'erreur, ou null si tout est valide.
+    /// </summary>
     private string? Valider(out int quantite)
     {
         quantite = 0;
@@ -210,11 +234,16 @@ public class DetailVoyageViewModel : BaseViewModel
         return null;
     }
 
+    /// <summary>
+    /// Convertit le texte saisi en quantité. Retourne false si ce n'est pas un entier strictement positif.
+    /// </summary>
     private bool TryLireQuantite(out int quantite)
         => int.TryParse(QuantiteTexte?.Trim(), NumberStyles.Integer, CultureInfo.InvariantCulture, out quantite)
            && quantite > 0;
 
-    /// <summary>Identifiant unique : R + (plus grand numéro existant + 1), ex. R007.</summary>
+    /// <summary>
+    /// Génère un identifiant unique : R suivi du plus grand numéro existant plus un.
+    /// </summary>
     internal static string ProchainId(IEnumerable<Reservation> existantes)
     {
         int max = existantes
@@ -224,22 +253,34 @@ public class DetailVoyageViewModel : BaseViewModel
         return $"R{max + 1:D3}";
     }
 
+    /// <summary>
+    /// Réagit à un changement de prix du voyage pour recalculer le montant.
+    /// </summary>
     private void VoyageModifie(object? sender, PropertyChangedEventArgs e)
     {
         if (e.PropertyName == nameof(Voyage.PrixParPersonne)) NotifierMontant();
     }
 
+    /// <summary>
+    /// Réagit à un changement du nombre de places du départ sélectionné.
+    /// </summary>
     private void DepartModifie(object? sender, PropertyChangedEventArgs e)
     {
         if (e.PropertyName == nameof(DepartVoyage.PlacesDisponibles)) NotifierDisponibilites();
     }
 
+    /// <summary>
+    /// Demande à la vue de rafraîchir le montant total.
+    /// </summary>
     private void NotifierMontant()
     {
         OnPropertyChanged(nameof(MontantTotal));
         OnPropertyChanged(nameof(MontantTotalAffiche));
     }
 
+    /// <summary>
+    /// Rafraîchit les places affichées et l'état du bouton Réserver.
+    /// </summary>
     private void NotifierDisponibilites()
     {
         OnPropertyChanged(nameof(PlacesDisponibles));

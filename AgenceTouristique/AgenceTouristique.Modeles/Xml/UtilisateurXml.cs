@@ -3,10 +3,17 @@ using AgenceTouristique.Modeles.Modeles;
 
 namespace AgenceTouristique.Modeles.Xml;
 
+/// <summary>
+/// Convertit les utilisateurs entre le texte XML et les objets C#. La classe ne touche pas aux fichiers, ce qui la rend facile à tester.
+/// </summary>
 public static class UtilisateurXml
 {
     public const string NomFichier = "utilisateurs.xml";
 
+    /// <summary>
+    /// Analyse le texte XML et construit la liste des utilisateurs.
+    /// Lance DonneesXmlException si le document ou une valeur obligatoire est invalide.
+    /// </summary>
     public static List<Utilisateur> Lire(string contenuXml)
     {
         XDocument doc = XmlOutils.Analyser(contenuXml, NomFichier, "utilisateurs");
@@ -31,6 +38,9 @@ public static class UtilisateurXml
         return liste;
     }
 
+    /// <summary>
+    /// Transforme la liste des utilisateurs en texte XML prêt à être enregistré.
+    /// </summary>
     public static string Ecrire(IEnumerable<Utilisateur> utilisateurs)
         => XmlOutils.VersTexte(new XDocument(
             new XElement("utilisateurs",

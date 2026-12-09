@@ -6,6 +6,9 @@ using NUnit.Framework;
 
 namespace AgenceTouristique.Tests.ViewModeles;
 
+/// <summary>
+/// Tests unitaires (DetailVoyageViewModelTests). Chaque test suit le modèle : préparer, agir, vérifier.
+/// </summary>
 [TestFixture]
 public class DetailVoyageViewModelTests
 {
@@ -21,6 +24,9 @@ public class DetailVoyageViewModelTests
     private DepartVoyage _departProche = null!;
     private DepartVoyage _departLointain = null!;
 
+    /// <summary>
+    /// Exécutée avant chaque test : crée de nouveaux faux services, les données et le ViewModel, pour que les tests restent indépendants.
+    /// </summary>
     [SetUp]
     public async Task Initialiser()
     {
@@ -45,6 +51,9 @@ public class DetailVoyageViewModelTests
         await _vm.ChargerCommand.ExecuterAsync();
     }
 
+    /// <summary>
+    /// Test : charger ; selectionne le depart futur le plus proche.
+    /// </summary>
     [Test]
     public void Charger_SelectionneLeDepartFuturLePlusProche()
     {
@@ -54,6 +63,9 @@ public class DetailVoyageViewModelTests
         Assert.That(_vm.PlacesDisponibles, Is.EqualTo(10));
     }
 
+    /// <summary>
+    /// Test : charger ; voyage inconnu ; affiche un message.
+    /// </summary>
     [Test]
     public async Task Charger_VoyageInconnu_AfficheUnMessage()
     {
@@ -65,6 +77,9 @@ public class DetailVoyageViewModelTests
         Assert.That(_vm.EstOccupe, Is.False);
     }
 
+    /// <summary>
+    /// Test : charger ; erreur de lecture xml ; affiche un message sans planter.
+    /// </summary>
     [Test]
     public async Task Charger_ErreurDeLectureXml_AfficheUnMessageSansPlanter()
     {
@@ -76,6 +91,9 @@ public class DetailVoyageViewModelTests
         Assert.That(_vm.EstOccupe, Is.False);
     }
 
+    /// <summary>
+    /// Test : changer de depart ; met a jour les places disponibles.
+    /// </summary>
     [Test]
     public void ChangerDeDepart_MetAJourLesPlacesDisponibles()
     {
@@ -88,6 +106,9 @@ public class DetailVoyageViewModelTests
         Assert.That(notifications, Does.Contain(nameof(DetailVoyageViewModel.PlacesDisponibles)));
     }
 
+    /// <summary>
+    /// Test : montant total ; est le prix multiplie par la quantite.
+    /// </summary>
     [TestCase("1", 150.00)]
     [TestCase("2", 300.00)]
     [TestCase("4", 600.00)]
@@ -100,6 +121,9 @@ public class DetailVoyageViewModelTests
         Assert.That(_vm.MontantTotal, Is.EqualTo((decimal)attendu));
     }
 
+    /// <summary>
+    /// Test : montant total ; est recalcule quand le prix change.
+    /// </summary>
     [Test]
     public void MontantTotal_EstRecalculeQuandLePrixChange()
     {
@@ -110,6 +134,9 @@ public class DetailVoyageViewModelTests
         Assert.That(_vm.MontantTotal, Is.EqualTo(400m));
     }
 
+    /// <summary>
+    /// Test : reserver ; places suffisantes ; cree la reservation et reduit les places.
+    /// </summary>
     [Test]
     public async Task Reserver_PlacesSuffisantes_CreeLaReservationEtReduitLesPlaces()
     {
@@ -132,6 +159,9 @@ public class DetailVoyageViewModelTests
         Assert.That(_dialogue.Messages, Has.Count.EqualTo(1));
     }
 
+    /// <summary>
+    /// Test : reserver ; enregistre les deux fichiers.
+    /// </summary>
     [Test]
     public async Task Reserver_EnregistreLesDeuxFichiers()
     {
@@ -141,6 +171,9 @@ public class DetailVoyageViewModelTests
         Assert.That(_reservations.NbEnregistrements, Is.EqualTo(1));
     }
 
+    /// <summary>
+    /// Test : reserver ; places insuffisantes ; refuse la reservation.
+    /// </summary>
     [Test]
     public async Task Reserver_PlacesInsuffisantes_RefuseLaReservation()
     {
@@ -155,6 +188,9 @@ public class DetailVoyageViewModelTests
         Assert.That(_voyages.NbEnregistrements, Is.EqualTo(0));
     }
 
+    /// <summary>
+    /// Test : reserver ; toute les places ; est accepte.
+    /// </summary>
     [Test]
     public async Task Reserver_TouteLesPlaces_EstAccepte()
     {
@@ -168,6 +204,9 @@ public class DetailVoyageViewModelTests
         Assert.That(_vm.ReserverCommand.CanExecute(null), Is.False);   // bouton désactivé : départ complet
     }
 
+    /// <summary>
+    /// Test : reserver ; quantite invalide ; refuse la reservation.
+    /// </summary>
     [TestCase("0")]
     [TestCase("-2")]
     [TestCase("abc")]
@@ -184,6 +223,9 @@ public class DetailVoyageViewModelTests
         Assert.That(_reservations.NbEnregistrements, Is.EqualTo(0));
     }
 
+    /// <summary>
+    /// Test : reserver ; sans utilisateur connecte ; refuse la reservation.
+    /// </summary>
     [Test]
     public async Task Reserver_SansUtilisateurConnecte_RefuseLaReservation()
     {
@@ -196,6 +238,9 @@ public class DetailVoyageViewModelTests
         Assert.That(_reservations.NbEnregistrements, Is.EqualTo(0));
     }
 
+    /// <summary>
+    /// Test : reserver ; depart passe ; refuse la reservation.
+    /// </summary>
     [Test]
     public async Task Reserver_DepartPasse_RefuseLaReservation()
     {
@@ -208,6 +253,9 @@ public class DetailVoyageViewModelTests
         Assert.That(_reservations.NbEnregistrements, Is.EqualTo(0));
     }
 
+    /// <summary>
+    /// Test : reserver ; erreur d enregistrement ; restaure les places.
+    /// </summary>
     [Test]
     public async Task Reserver_ErreurDEnregistrement_RestaureLesPlaces()
     {
@@ -221,6 +269,9 @@ public class DetailVoyageViewModelTests
         Assert.That(_vm.EstOccupe, Is.False);
     }
 
+    /// <summary>
+    /// Test : reserver ; deux reservations ; obtiennent des identifiants uniques.
+    /// </summary>
     [Test]
     public async Task Reserver_DeuxReservations_ObtiennentDesIdentifiantsUniques()
     {
@@ -231,6 +282,9 @@ public class DetailVoyageViewModelTests
         Assert.That(_departProche.PlacesDisponibles, Is.EqualTo(8));
     }
 
+    /// <summary>
+    /// Test : reserver ; bouton desactive quand aucune depart n est selectionne.
+    /// </summary>
     [Test]
     public void Reserver_BoutonDesactiveQuandAucuneDepartNEstSelectionne()
     {

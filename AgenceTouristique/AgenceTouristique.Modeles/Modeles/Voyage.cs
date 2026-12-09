@@ -1,5 +1,8 @@
 namespace AgenceTouristique.Modeles.Modeles;
 
+/// <summary>
+/// Voyage offert par l'agence : destination, description, prix, image et liste des départs.
+/// </summary>
 public class Voyage : ObjetObservable
 {
     private string _id = string.Empty;
@@ -31,10 +34,15 @@ public class Voyage : ObjetObservable
 
     public string PrixAffiche => $"{PrixParPersonne:0.00} $ / pers.";
 
-    /// <summary>Le départ futur le plus proche, ou null s'il n'y en a aucun (page détail).</summary>
+    /// <summary>
+    /// Cherche le départ à venir le plus proche. Retourne null s'il n'y en a aucun.
+    /// </summary>
     public DepartVoyage? ProchainDepartFutur(DateTime maintenant)
         => Departs.Where(d => d.EstFutur(maintenant)).OrderBy(d => d.Date).FirstOrDefault();
 
+    /// <summary>
+    /// Indique si ce voyage propose un départ à la date demandée (utilisé par le filtre de recherche).
+    /// </summary>
     public bool ADepartLe(DateTime date)
         => Departs.Any(d => d.Date.Date == date.Date);
 }

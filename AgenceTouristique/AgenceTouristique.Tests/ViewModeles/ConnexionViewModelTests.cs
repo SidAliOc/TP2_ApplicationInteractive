@@ -6,6 +6,9 @@ using NUnit.Framework;
 
 namespace AgenceTouristique.Tests.ViewModeles;
 
+/// <summary>
+/// Tests unitaires (ConnexionViewModelTests). Chaque test suit le modèle : préparer, agir, vérifier.
+/// </summary>
 [TestFixture]
 public class ConnexionViewModelTests
 {
@@ -14,6 +17,9 @@ public class ConnexionViewModelTests
     private FausseNavigation _navigation = null!;
     private ConnexionViewModel _vm = null!;
 
+    /// <summary>
+    /// Exécutée avant chaque test : crée de nouveaux faux services, les données et le ViewModel, pour que les tests restent indépendants.
+    /// </summary>
     [SetUp]
     public void Initialiser()
     {
@@ -28,6 +34,9 @@ public class ConnexionViewModelTests
         _vm = new ConnexionViewModel(_service, _session, _navigation);
     }
 
+    /// <summary>
+    /// Test : se connecter ; champs obligatoires vides ; affiche une erreur.
+    /// </summary>
     [TestCase("", "")]
     [TestCase("marie@example.com", "")]
     [TestCase("", "Demo123!")]
@@ -44,6 +53,9 @@ public class ConnexionViewModelTests
         Assert.That(_navigation.Routes, Has.Count.EqualTo(0));
     }
 
+    /// <summary>
+    /// Test : se connecter ; mot de passe incorrect ; refuse la connexion.
+    /// </summary>
     [Test]
     public async Task SeConnecter_MotDePasseIncorrect_RefuseLaConnexion()
     {
@@ -56,6 +68,9 @@ public class ConnexionViewModelTests
         Assert.That(_session.EstConnecte, Is.False);
     }
 
+    /// <summary>
+    /// Test : se connecter ; courriel inconnu ; refuse la connexion.
+    /// </summary>
     [Test]
     public async Task SeConnecter_CourrielInconnu_RefuseLaConnexion()
     {
@@ -68,6 +83,9 @@ public class ConnexionViewModelTests
         Assert.That(_session.EstConnecte, Is.False);
     }
 
+    /// <summary>
+    /// Test : se connecter ; identifiants valides ; memorise l utilisateur et navigue vers les voyages.
+    /// </summary>
     [Test]
     public async Task SeConnecter_IdentifiantsValides_MemoriseLUtilisateurEtNavigueVersLesVoyages()
     {
@@ -83,6 +101,9 @@ public class ConnexionViewModelTests
         Assert.That(_navigation.Routes[0], Is.EqualTo(ConnexionViewModel.RouteVoyages));
     }
 
+    /// <summary>
+    /// Test : se connecter ; erreur de lecture xml ; affiche un message sans planter.
+    /// </summary>
     [Test]
     public async Task SeConnecter_ErreurDeLectureXml_AfficheUnMessageSansPlanter()
     {
@@ -96,6 +117,9 @@ public class ConnexionViewModelTests
         Assert.That(_vm.EstOccupe, Is.False);
     }
 
+    /// <summary>
+    /// Test : aller inscription ; navigue vers la page inscription.
+    /// </summary>
     [Test]
     public async Task AllerInscription_NavigueVersLaPageInscription()
     {

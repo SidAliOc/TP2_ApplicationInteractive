@@ -6,6 +6,9 @@ using NUnit.Framework;
 
 namespace AgenceTouristique.Tests.ViewModeles;
 
+/// <summary>
+/// Tests unitaires (VoyagesViewModelTests). Chaque test suit le modèle : préparer, agir, vérifier.
+/// </summary>
 [TestFixture]
 public class VoyagesViewModelTests
 {
@@ -13,6 +16,9 @@ public class VoyagesViewModelTests
     private FausseNavigation _navigation = null!;
     private VoyagesViewModel _vm = null!;
 
+    /// <summary>
+    /// Exécutée avant chaque test : crée de nouveaux faux services, les données et le ViewModel, pour que les tests restent indépendants.
+    /// </summary>
     [SetUp]
     public async Task Initialiser()
     {
@@ -28,6 +34,9 @@ public class VoyagesViewModelTests
         await _vm.ChargerCommand.ExecuterAsync();
     }
 
+    /// <summary>
+    /// Méthode d'aide : construit un objet de test.
+    /// </summary>
     private static Voyage CreerVoyage(string id, string type, string destination, decimal prix, params DateTime[] departs)
     {
         Voyage v = new() { Id = id, Type = type, Destination = destination, PrixParPersonne = prix };
@@ -36,6 +45,9 @@ public class VoyagesViewModelTests
         return v;
     }
 
+    /// <summary>
+    /// Test : charger ; affiche tous les voyages et les types.
+    /// </summary>
     [Test]
     public void Charger_AfficheTousLesVoyagesEtLesTypes()
     {
@@ -44,6 +56,9 @@ public class VoyagesViewModelTests
         Assert.That(_vm.TypeSelectionne, Is.EqualTo(VoyagesViewModel.ToutesCategories));
     }
 
+    /// <summary>
+    /// Test : charger ; erreur de lecture xml ; affiche un message sans planter.
+    /// </summary>
     [Test]
     public async Task Charger_ErreurDeLectureXml_AfficheUnMessageSansPlanter()
     {
@@ -55,6 +70,9 @@ public class VoyagesViewModelTests
         Assert.That(_vm.EstOccupe, Is.False);
     }
 
+    /// <summary>
+    /// Test : rechercher ; filtre par destination.
+    /// </summary>
     [TestCase("Montréal", 1)]
     [TestCase("montreal", 1)]     // sans accent ni majuscule
     [TestCase("QUEBEC", 3)]       // « Québec » apparaît dans trois destinations
@@ -69,6 +87,9 @@ public class VoyagesViewModelTests
         Assert.That(_vm.Voyages, Has.Count.EqualTo(attendu));
     }
 
+    /// <summary>
+    /// Test : rechercher ; filtre par type.
+    /// </summary>
     [Test]
     public void Rechercher_FiltreParType()
     {
@@ -79,6 +100,9 @@ public class VoyagesViewModelTests
         Assert.That(_vm.Voyages.Select(v => v.Id), Is.EqualTo(new[] { "V001", "V002" }));
     }
 
+    /// <summary>
+    /// Test : rechercher ; filtre par budget maximal.
+    /// </summary>
     [TestCase("150", 1)]
     [TestCase("250", 2)]          // le budget est inclusif
     [TestCase("250,00", 2)]       // virgule acceptée
@@ -95,6 +119,9 @@ public class VoyagesViewModelTests
         Assert.That(_vm.Voyages, Has.Count.EqualTo(attendu));
     }
 
+    /// <summary>
+    /// Test : rechercher ; budget invalide ; affiche une erreur et garde la liste.
+    /// </summary>
     [TestCase("abc")]
     [TestCase("-5")]
     public void Rechercher_BudgetInvalide_AfficheUneErreurEtGardeLaListe(string budget)
@@ -107,6 +134,9 @@ public class VoyagesViewModelTests
         Assert.That(_vm.Voyages, Has.Count.EqualTo(4));
     }
 
+    /// <summary>
+    /// Test : rechercher ; filtre par date de depart.
+    /// </summary>
     [Test]
     public void Rechercher_FiltreParDateDeDepart()
     {
@@ -118,6 +148,9 @@ public class VoyagesViewModelTests
         Assert.That(_vm.Voyages.Select(v => v.Id), Is.EqualTo(new[] { "V003", "V004" }));
     }
 
+    /// <summary>
+    /// Test : rechercher ; date ignoree quand le filtre est desactive.
+    /// </summary>
     [Test]
     public void Rechercher_DateIgnoreeQuandLeFiltreEstDesactive()
     {
@@ -129,6 +162,9 @@ public class VoyagesViewModelTests
         Assert.That(_vm.Voyages, Has.Count.EqualTo(4));
     }
 
+    /// <summary>
+    /// Test : rechercher ; criteres combines ; applique tous les filtres.
+    /// </summary>
     [Test]
     public void Rechercher_CriteresCombines_AppliqueTousLesFiltres()
     {
@@ -141,6 +177,9 @@ public class VoyagesViewModelTests
         Assert.That(_vm.Voyages.Select(v => v.Id), Is.EqualTo(new[] { "V001" }));
     }
 
+    /// <summary>
+    /// Test : rechercher ; ne modifie pas la liste source du service.
+    /// </summary>
     [Test]
     public void Rechercher_NeModifiePasLaListeSourceDuService()
     {
@@ -153,6 +192,9 @@ public class VoyagesViewModelTests
         Assert.That(_service.NbEnregistrements, Is.EqualTo(0));
     }
 
+    /// <summary>
+    /// Test : reinitialiser ; efface les criteres et restaure tous les voyages.
+    /// </summary>
     [Test]
     public void Reinitialiser_EffaceLesCriteresEtRestaureTousLesVoyages()
     {
@@ -173,6 +215,9 @@ public class VoyagesViewModelTests
         Assert.That(_vm.ADesErreurs, Is.False);
     }
 
+    /// <summary>
+    /// Test : charger ; reapplique les criteres courants.
+    /// </summary>
     [Test]
     public async Task Charger_ReappliqueLesCriteresCourants()
     {
@@ -184,6 +229,9 @@ public class VoyagesViewModelTests
         Assert.That(_vm.Voyages, Has.Count.EqualTo(1));
     }
 
+    /// <summary>
+    /// Test : ouvrir detail ; navigue avec l identifiant du voyage.
+    /// </summary>
     [Test]
     public async Task OuvrirDetail_NavigueAvecLIdentifiantDuVoyage()
     {
@@ -196,6 +244,9 @@ public class VoyagesViewModelTests
         Assert.That(_vm.VoyageSelectionne, Is.Null);
     }
 
+    /// <summary>
+    /// Test : ouvrir detail ; sans voyage ; ne navigue nul part.
+    /// </summary>
     [Test]
     public async Task OuvrirDetail_SansVoyage_NeNavigueNulPart()
     {

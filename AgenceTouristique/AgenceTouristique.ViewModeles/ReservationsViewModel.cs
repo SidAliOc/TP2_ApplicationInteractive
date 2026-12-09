@@ -6,6 +6,9 @@ using AgenceTouristique.ViewModeles.Services;
 
 namespace AgenceTouristique.ViewModeles;
 
+/// <summary>
+/// Logique de la page Mes réservations : affichage et annulation.
+/// </summary>
 public class ReservationsViewModel : BaseViewModel
 {
     private readonly IReservationService _reservations;
@@ -14,6 +17,9 @@ public class ReservationsViewModel : BaseViewModel
     private readonly IDialogueService _dialogue;
     private readonly Func<DateTime> _maintenant;
 
+    /// <summary>
+    /// Reçoit les services et crée les commandes. Le paramètre maintenant sert aux tests.
+    /// </summary>
     /// <param name="maintenant">Horloge injectable pour les tests (par défaut : DateTime.Now).</param>
     public ReservationsViewModel(IReservationService reservations, IVoyageService voyages,
         ISessionService session, IDialogueService dialogue, Func<DateTime>? maintenant = null)
@@ -37,9 +43,15 @@ public class ReservationsViewModel : BaseViewModel
     public CommandeAsynchrone ChargerCommand { get; }
     public CommandeAsynchrone AnnulerReservationCommand { get; }
 
+    /// <summary>
+    /// Active le bouton d'une ligne seulement si cette réservation est annulable.
+    /// </summary>
     private bool PeutAnnuler(object? parametre)
         => parametre is Reservation r && r.EstAnnulable(_maintenant());
 
+    /// <summary>
+    /// Charge les réservations de l'utilisateur connecté, ajoute la destination et trie les plus récentes d'abord.
+    /// </summary>
     private async Task ChargerAsync()
     {
         MessageErreur = string.Empty;
@@ -79,6 +91,10 @@ public class ReservationsViewModel : BaseViewModel
         }
     }
 
+    /// <summary>
+    /// Vérifie le propriétaire et les règles, demande confirmation, remet les places (RG07) et enregistre.
+    /// En cas d'erreur, l'état précédent est restauré.
+    /// </summary>
     private async Task AnnulerReservationAsync(object? parametre)
     {
         if (parametre is not Reservation affichee) return;
@@ -97,11 +113,13 @@ public class ReservationsViewModel : BaseViewModel
             return;
         }
 
+        // On demande une confirmation avant toute modification.
         bool confirme = await _dialogue.ConfirmerAsync("Annuler la réservation",
             $"Annuler {affichee.NombrePlaces} place(s) pour {affichee.Destination} le {affichee.DateDepart:yyyy-MM-dd} ?",
             "Annuler la réservation", "Garder");
         if (!confirme) return;
 
+        // Valeurs mémorisées pour restaurer l'état si l'enregistrement échoue.
         List<Voyage>? voyages = null;
         DepartVoyage? depart = null;
         Reservation? cible = null;
@@ -124,6 +142,7 @@ public class ReservationsViewModel : BaseViewModel
             }
 
             voyages = await _voyages.ChargerAsync();
+            // On retrouve le départ exact : même voyage et même date.
             depart = voyages.FirstOrDefault(v => v.Id == cible.VoyageId)
                            ?.Departs.FirstOrDefault(d => d.Date.Date == cible.DateDepart.Date);
             if (depart is null)
@@ -164,7 +183,9 @@ public class ReservationsViewModel : BaseViewModel
         }
     }
 
-    /// <summary>RG08 et RG09. Renvoie null si l'annulation est permise.</summary>
+    /// <summary>
+    /// Retourne la raison du refus (RG08, RG09), ou null si l'annulation est permise.
+    /// </summary>
     private string? VerifierAnnulation(Reservation r)
     {
         if (r.Statut == StatutReservation.Annulee)

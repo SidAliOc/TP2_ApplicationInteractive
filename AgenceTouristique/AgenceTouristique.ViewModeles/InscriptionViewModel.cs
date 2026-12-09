@@ -7,6 +7,9 @@ using AgenceTouristique.ViewModeles.Services;
 
 namespace AgenceTouristique.ViewModeles;
 
+/// <summary>
+/// Logique de la page d'inscription : validation du formulaire et création du compte.
+/// </summary>
 public class InscriptionViewModel : BaseViewModel
 {
     public const int AgeMinimum = 18;
@@ -24,6 +27,9 @@ public class InscriptionViewModel : BaseViewModel
     private string _motDePasse = string.Empty;
     private string _confirmationMotDePasse = string.Empty;
 
+    /// <summary>
+    /// Reçoit les services et crée les commandes.
+    /// </summary>
     public InscriptionViewModel(IUtilisateurService utilisateurs, INavigationService navigation, IDialogueService dialogue)
     {
         _utilisateurs = utilisateurs;
@@ -47,7 +53,9 @@ public class InscriptionViewModel : BaseViewModel
     public CommandeAsynchrone CreerCompteCommand { get; }
     public CommandeAsynchrone AnnulerCommand { get; }
 
-    /// <summary>Validation des champs seulement (sans accès aux données). Renvoie null si tout est valide.</summary>
+    /// <summary>
+    /// Vérifie les champs saisis (dont l'âge minimum, RG02). Retourne un message d'erreur ou null, et l'âge converti.
+    /// </summary>
     public string? ValiderChamps(out int age)
     {
         age = 0;
@@ -72,6 +80,9 @@ public class InscriptionViewModel : BaseViewModel
         return null;
     }
 
+    /// <summary>
+    /// Valide le formulaire, vérifie que le courriel est libre (RG01), enregistre le compte et revient à la connexion.
+    /// </summary>
     private async Task CreerCompteAsync()
     {
         MessageErreur = string.Empty;
@@ -96,6 +107,7 @@ public class InscriptionViewModel : BaseViewModel
                 return;
             }
 
+            // Création du nouveau compte avec les valeurs nettoyées (Trim).
             utilisateurs.Add(new Utilisateur
             {
                 Id = ProchainId(utilisateurs),
@@ -122,9 +134,14 @@ public class InscriptionViewModel : BaseViewModel
         }
     }
 
+    /// <summary>
+    /// Revient à la page précédente sans rien enregistrer.
+    /// </summary>
     private Task AnnulerAsync() => _navigation.RetourAsync();
 
-    /// <summary>Identifiant unique : U + (plus grand numéro existant + 1), ex. U011.</summary>
+    /// <summary>
+    /// Génère un identifiant unique : U suivi du plus grand numéro existant plus un.
+    /// </summary>
     internal static string ProchainId(IEnumerable<Utilisateur> existants)
     {
         int max = existants
@@ -134,6 +151,9 @@ public class InscriptionViewModel : BaseViewModel
         return $"U{max + 1:D3}";
     }
 
+    /// <summary>
+    /// Vérifie le format du courriel, avec un point obligatoire dans le domaine.
+    /// </summary>
     private static bool CourrielEstValide(string? courriel)
     {
         if (string.IsNullOrWhiteSpace(courriel)) return false;

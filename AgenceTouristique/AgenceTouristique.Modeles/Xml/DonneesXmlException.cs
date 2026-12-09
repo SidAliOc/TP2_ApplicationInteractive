@@ -1,10 +1,16 @@
 namespace AgenceTouristique.Modeles.Xml;
 
 /// <summary>
-/// Erreur de lecture d'un document XML (RG10). Le message est destiné à l'utilisateur.
+/// Exception propre à l'application pour les problèmes de lecture ou d'écriture XML (RG10). Son message est affiché à l'utilisateur.
 /// </summary>
 public class DonneesXmlException : Exception
 {
+    /// <summary>
+    /// Crée l'exception avec un message, et au besoin l'erreur d'origine.
+    /// </summary>
     public DonneesXmlException(string message) : base(message) { }
+    /// <summary>
+    /// Crée l'exception avec un message, et au besoin l'erreur d'origine.
+    /// </summary>
     public DonneesXmlException(string message, Exception inner) : base(message, inner) { }
 }

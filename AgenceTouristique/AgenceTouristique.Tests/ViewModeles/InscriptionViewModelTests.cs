@@ -5,6 +5,9 @@ using NUnit.Framework;
 
 namespace AgenceTouristique.Tests.ViewModeles;
 
+/// <summary>
+/// Tests unitaires (InscriptionViewModelTests). Chaque test suit le modèle : préparer, agir, vérifier.
+/// </summary>
 [TestFixture]
 public class InscriptionViewModelTests
 {
@@ -13,6 +16,9 @@ public class InscriptionViewModelTests
     private FauxDialogue _dialogue = null!;
     private InscriptionViewModel _vm = null!;
 
+    /// <summary>
+    /// Exécutée avant chaque test : crée de nouveaux faux services, les données et le ViewModel, pour que les tests restent indépendants.
+    /// </summary>
     [SetUp]
     public void Initialiser()
     {
@@ -27,6 +33,9 @@ public class InscriptionViewModelTests
         _vm = new InscriptionViewModel(_service, _navigation, _dialogue);
     }
 
+    /// <summary>
+    /// Méthode d'aide : remplit tous les champs avec des valeurs valides.
+    /// </summary>
     private void RemplirFormulaireValide()
     {
         _vm.Nom = "Gagnon";
@@ -39,6 +48,9 @@ public class InscriptionViewModelTests
         _vm.ConfirmationMotDePasse = "Secret1!";
     }
 
+    /// <summary>
+    /// Test : creer compte ; courriel deja utilise ; refuse l inscription.
+    /// </summary>
     [Test]
     public async Task CreerCompte_CourrielDejaUtilise_RefuseLInscription()
     {
@@ -52,6 +64,9 @@ public class InscriptionViewModelTests
         Assert.That(_service.NbEnregistrements, Is.EqualTo(0));
     }
 
+    /// <summary>
+    /// Test : creer compte ; age invalide ; refuse l inscription.
+    /// </summary>
     [TestCase("17")]
     [TestCase("0")]
     [TestCase("-5")]
@@ -68,6 +83,9 @@ public class InscriptionViewModelTests
         Assert.That(_service.NbEnregistrements, Is.EqualTo(0));
     }
 
+    /// <summary>
+    /// Test : creer compte ; age exactement18 ; est accepte.
+    /// </summary>
     [Test]
     public async Task CreerCompte_AgeExactement18_EstAccepte()
     {
@@ -80,6 +98,9 @@ public class InscriptionViewModelTests
         Assert.That(_service.Liste, Has.Count.EqualTo(2));
     }
 
+    /// <summary>
+    /// Test : creer compte ; inscription valide ; ajoute et enregistre l utilisateur.
+    /// </summary>
     [Test]
     public async Task CreerCompte_InscriptionValide_AjouteEtEnregistreLUtilisateur()
     {
@@ -96,6 +117,9 @@ public class InscriptionViewModelTests
         Assert.That(nouveau.Age, Is.EqualTo(25));
     }
 
+    /// <summary>
+    /// Test : creer compte ; inscription valide ; retourne a la page de connexion.
+    /// </summary>
     [Test]
     public async Task CreerCompte_InscriptionValide_RetourneALaPageDeConnexion()
     {
@@ -107,6 +131,9 @@ public class InscriptionViewModelTests
         Assert.That(_dialogue.Messages, Has.Count.EqualTo(1));
     }
 
+    /// <summary>
+    /// Test : creer compte ; mots de passe differents ; refuse l inscription.
+    /// </summary>
     [Test]
     public async Task CreerCompte_MotsDePasseDifferents_RefuseLInscription()
     {
@@ -119,6 +146,9 @@ public class InscriptionViewModelTests
         Assert.That(_service.NbEnregistrements, Is.EqualTo(0));
     }
 
+    /// <summary>
+    /// Test : creer compte ; courriel invalide ; refuse l inscription.
+    /// </summary>
     [TestCase("pasuncourriel")]
     [TestCase("a@b")]
     [TestCase("")]
@@ -133,6 +163,9 @@ public class InscriptionViewModelTests
         Assert.That(_service.NbEnregistrements, Is.EqualTo(0));
     }
 
+    /// <summary>
+    /// Test : creer compte ; pendant l operation ; est occupe redevient faux apres.
+    /// </summary>
     [Test]
     public async Task CreerCompte_PendantLOperation_EstOccupeRedevientFauxApres()
     {
@@ -143,6 +176,9 @@ public class InscriptionViewModelTests
         Assert.That(_vm.EstOccupe, Is.False);
     }
 
+    /// <summary>
+    /// Test : annuler ; retourne a la page precedente.
+    /// </summary>
     [Test]
     public async Task Annuler_RetourneALaPagePrecedente()
     {

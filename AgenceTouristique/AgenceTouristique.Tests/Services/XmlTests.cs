@@ -4,6 +4,9 @@ using NUnit.Framework;
 
 namespace AgenceTouristique.Tests.Services;
 
+/// <summary>
+/// Tests unitaires (XmlTests). Chaque test suit le modèle : préparer, agir, vérifier.
+/// </summary>
 [TestFixture]
 public class XmlTests
 {
@@ -25,6 +28,9 @@ public class XmlTests
         </voyages>
         """;
 
+    /// <summary>
+    /// Test : lire voyages ; document valide ; charge le voyage et ses departs.
+    /// </summary>
     [Test]
     public void LireVoyages_DocumentValide_ChargeLeVoyageEtSesDeparts()
     {
@@ -37,6 +43,9 @@ public class XmlTests
         Assert.That(voyages[0].Departs[0].PlacesDisponibles, Is.EqualTo(18));
     }
 
+    /// <summary>
+    /// Test : lire voyages ; document mal forme ; leve donnees xml exception.
+    /// </summary>
     [Test]
     public void LireVoyages_DocumentMalForme_LeveDonneesXmlException()
     {
@@ -47,6 +56,9 @@ public class XmlTests
         Assert.That(ex.Message, Does.Contain("voyages.xml"));
     }
 
+    /// <summary>
+    /// Test : lire voyages ; element obligatoire manquant ; message indique le voyage.
+    /// </summary>
     [Test]
     public void LireVoyages_ElementObligatoireManquant_MessageIndiqueLeVoyage()
     {
@@ -57,6 +69,9 @@ public class XmlTests
         Assert.That(ex.Message, Does.Contain("V009").And.Contain("destination"));
     }
 
+    /// <summary>
+    /// Test : ecrire et lire voyages ; aller retour ; conserve les donnees.
+    /// </summary>
     [Test]
     public void EcrireEtLireVoyages_AllerRetour_ConserveLesDonnees()
     {
@@ -69,6 +84,9 @@ public class XmlTests
         Assert.That(relu[0].Departs[1].Date, Is.EqualTo(new DateTime(2027, 4, 12)));
     }
 
+    /// <summary>
+    /// Test : lire reservations ; statut texte ; est converti en enum.
+    /// </summary>
     [TestCase("Confirmee", StatutReservation.Confirmee)]
     [TestCase("Confirmée", StatutReservation.Confirmee)]
     [TestCase("Annulee", StatutReservation.Annulee)]
@@ -90,6 +108,9 @@ public class XmlTests
         Assert.That(ReservationXml.Lire(xml)[0].Statut, Is.EqualTo(attendu));
     }
 
+    /// <summary>
+    /// Test : lire reservations ; date reservation avec heure ; est acceptee.
+    /// </summary>
     [Test]
     public void LireReservations_DateReservationAvecHeure_EstAcceptee()
     {

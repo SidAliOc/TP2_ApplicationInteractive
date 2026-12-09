@@ -3,6 +3,9 @@ using System.Runtime.CompilerServices;
 
 namespace AgenceTouristique.ViewModeles;
 
+/// <summary>
+/// Classe de base de tous les ViewModels : notification à la vue, état occupé et message d'erreur.
+/// </summary>
 public abstract class BaseViewModel : INotifyPropertyChanged
 {
     private bool _estOccupe;
@@ -36,9 +39,15 @@ public abstract class BaseViewModel : INotifyPropertyChanged
 
     public bool ADesErreurs => !string.IsNullOrEmpty(MessageErreur);
 
+    /// <summary>
+    /// Prévient la vue qu'une propriété a changé pour qu'elle relise sa valeur.
+    /// </summary>
     protected void OnPropertyChanged([CallerMemberName] string? nomPropriete = null)
         => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nomPropriete));
 
+    /// <summary>
+    /// Affecte la nouvelle valeur seulement si elle diffère, puis notifie la vue. Retourne true s'il y a eu un changement.
+    /// </summary>
     protected bool ModifierPropriete<T>(ref T champ, T nouvelleValeur,
         [CallerMemberName] string? nomPropriete = null)
     {

@@ -5,6 +5,9 @@ using AgenceTouristique.ViewModeles.Services;
 
 namespace AgenceTouristique.ViewModeles;
 
+/// <summary>
+/// Logique de la page de connexion : saisie du courriel et du mot de passe, puis navigation.
+/// </summary>
 public class ConnexionViewModel : BaseViewModel
 {
     public const string RouteVoyages = "//VoyagesPage";
@@ -17,6 +20,9 @@ public class ConnexionViewModel : BaseViewModel
     private string _courriel = string.Empty;
     private string _motDePasse = string.Empty;
 
+    /// <summary>
+    /// Reçoit les services par injection de dépendances et crée les commandes.
+    /// </summary>
     public ConnexionViewModel(IUtilisateurService utilisateurs, ISessionService session, INavigationService navigation)
     {
         _utilisateurs = utilisateurs;
@@ -33,6 +39,9 @@ public class ConnexionViewModel : BaseViewModel
     public CommandeAsynchrone SeConnecterCommand { get; }
     public CommandeAsynchrone AllerInscriptionCommand { get; }
 
+    /// <summary>
+    /// Vérifie les champs, cherche l'utilisateur, compare le mot de passe, mémorise la session et ouvre la liste des voyages.
+    /// </summary>
     private async Task SeConnecterAsync()
     {
         MessageErreur = string.Empty;
@@ -47,6 +56,7 @@ public class ConnexionViewModel : BaseViewModel
         try
         {
             EstOccupe = true;
+            // Recherche du compte correspondant au courriel saisi.
             Utilisateur? utilisateur = await _utilisateurs.ObtenirParCourrielAsync(Courriel.Trim());
 
             if (utilisateur is null || utilisateur.MotDePasse != MotDePasse)
@@ -55,6 +65,7 @@ public class ConnexionViewModel : BaseViewModel
                 return;
             }
 
+            // Connexion réussie : on mémorise l'utilisateur et on efface le mot de passe.
             _session.UtilisateurCourant = utilisateur;
             MotDePasse = string.Empty;
             await _navigation.AllerAsync(RouteVoyages);
@@ -69,6 +80,9 @@ public class ConnexionViewModel : BaseViewModel
         }
     }
 
+    /// <summary>
+    /// Efface l'erreur et ouvre la page d'inscription.
+    /// </summary>
     private async Task AllerInscriptionAsync()
     {
         MessageErreur = string.Empty;

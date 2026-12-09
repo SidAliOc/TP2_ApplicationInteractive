@@ -3,10 +3,17 @@ using AgenceTouristique.Modeles.Modeles;
 
 namespace AgenceTouristique.Modeles.Xml;
 
+/// <summary>
+/// Convertit les voyages entre le texte XML et les objets C#. La classe ne touche pas aux fichiers, ce qui la rend facile à tester.
+/// </summary>
 public static class VoyageXml
 {
     public const string NomFichier = "voyages.xml";
 
+    /// <summary>
+    /// Analyse le texte XML et construit la liste des voyages.
+    /// Lance DonneesXmlException si le document ou une valeur obligatoire est invalide.
+    /// </summary>
     public static List<Voyage> Lire(string contenuXml)
     {
         XDocument doc = XmlOutils.Analyser(contenuXml, NomFichier, "voyages");
@@ -42,6 +49,9 @@ public static class VoyageXml
         return liste;
     }
 
+    /// <summary>
+    /// Transforme la liste des voyages en texte XML prêt à être enregistré.
+    /// </summary>
     public static string Ecrire(IEnumerable<Voyage> voyages)
         => XmlOutils.VersTexte(new XDocument(
             new XElement("voyages",

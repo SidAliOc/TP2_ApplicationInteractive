@@ -8,6 +8,9 @@ using AgenceTouristique.ViewModeles.Services;
 
 namespace AgenceTouristique.ViewModeles;
 
+/// <summary>
+/// Logique de la liste des voyages : chargement, filtres de recherche et ouverture du détail.
+/// </summary>
 public class VoyagesViewModel : BaseViewModel
 {
     public const string ToutesCategories = "Tous";
@@ -27,6 +30,9 @@ public class VoyagesViewModel : BaseViewModel
     private DateTime _dateDepart = DateTime.Today;
     private Voyage? _voyageSelectionne;
 
+    /// <summary>
+    /// Reçoit les services et crée les quatre commandes de la page.
+    /// </summary>
     public VoyagesViewModel(IVoyageService voyages, INavigationService navigation)
     {
         _voyages = voyages;
@@ -71,6 +77,9 @@ public class VoyagesViewModel : BaseViewModel
     public Commande ReinitialiserCommand { get; }
     public CommandeAsynchrone OuvrirDetailCommand { get; }
 
+    /// <summary>
+    /// Charge les voyages, met à jour la liste des types et réapplique les filtres.
+    /// </summary>
     private async Task ChargerAsync()
     {
         MessageErreur = string.Empty;
@@ -91,6 +100,9 @@ public class VoyagesViewModel : BaseViewModel
         }
     }
 
+    /// <summary>
+    /// Valide le budget puis applique les critères.
+    /// </summary>
     private void Rechercher()
     {
         MessageErreur = string.Empty;
@@ -98,6 +110,9 @@ public class VoyagesViewModel : BaseViewModel
         Appliquer(budget);
     }
 
+    /// <summary>
+    /// Remet tous les critères à leur valeur par défaut et affiche tous les voyages.
+    /// </summary>
     private void Reinitialiser()
     {
         Destination = string.Empty;
@@ -109,6 +124,9 @@ public class VoyagesViewModel : BaseViewModel
         Appliquer(null);
     }
 
+    /// <summary>
+    /// Navigue vers la page de détail en transmettant l'identifiant du voyage choisi.
+    /// </summary>
     private async Task OuvrirDetailAsync(object? parametre)
     {
         if (parametre is not Voyage voyage) return;   // ex. : désélection déclenchée par la vue
@@ -129,7 +147,9 @@ public class VoyagesViewModel : BaseViewModel
         }
     }
 
-    /// <summary>Filtre la liste source vers la collection affichée, sans toucher à la liste source.</summary>
+    /// <summary>
+    /// Filtre par destination, type, budget et date, puis remplit la collection affichée.
+    /// </summary>
     private void Appliquer(decimal? budget)
     {
         IEnumerable<Voyage> resultat = _tous;
@@ -153,6 +173,9 @@ public class VoyagesViewModel : BaseViewModel
         OnPropertyChanged(nameof(ResumeResultats));
     }
 
+    /// <summary>
+    /// Convertit le budget saisi. Un champ vide signifie aucune limite ; une valeur invalide affiche une erreur.
+    /// </summary>
     private bool TryLireBudget(out decimal? budget)
     {
         budget = null;
@@ -171,6 +194,9 @@ public class VoyagesViewModel : BaseViewModel
         return false;
     }
 
+    /// <summary>
+    /// Reconstruit la liste des types sans doublons et conserve le choix actuel si possible.
+    /// </summary>
     private void MettreAJourTypes()
     {
         string courant = TypeSelectionne;
@@ -188,7 +214,9 @@ public class VoyagesViewModel : BaseViewModel
         TypeSelectionne = TypesDisponibles.Contains(courant) ? courant : ToutesCategories;
     }
 
-    /// <summary>Minuscules sans accents : « Québec » et « quebec » deviennent équivalents.</summary>
+    /// <summary>
+    /// Met le texte en minuscules sans accents pour faciliter la comparaison.
+    /// </summary>
     internal static string Normaliser(string texte)
     {
         StringBuilder sb = new();

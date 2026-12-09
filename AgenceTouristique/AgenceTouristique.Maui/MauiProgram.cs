@@ -7,8 +7,14 @@ using Microsoft.Extensions.Logging;
 
 namespace AgenceTouristique.Maui;
 
+/// <summary>
+/// Configuration de l'application : polices, injection de dépendances et journalisation.
+/// </summary>
 public static class MauiProgram
 {
+    /// <summary>
+    /// Enregistre les services (une seule instance), les ViewModels et les pages (nouvelle instance à chaque demande), puis construit l'application.
+    /// </summary>
     public static MauiApp CreateMauiApp()
     {
         MauiAppBuilder builder = MauiApp.CreateBuilder();

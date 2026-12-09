@@ -4,11 +4,17 @@ using AgenceTouristique.Modeles.Xml;
 
 namespace AgenceTouristique.Maui.Services;
 
+/// <summary>
+/// Gère les utilisateurs dans le fichier XML, avec un cache en mémoire et un verrou contre les accès simultanés.
+/// </summary>
 public class UtilisateurXmlService : IUtilisateurService
 {
     private readonly SemaphoreSlim _verrou = new(1, 1);
     private List<Utilisateur>? _cache;
 
+    /// <summary>
+    /// Retourne une copie de la liste (les objets qu'elle contient restent partagés).
+    /// </summary>
     public async Task<List<Utilisateur>> ChargerAsync()
     {
         await _verrou.WaitAsync();
@@ -19,6 +25,9 @@ public class UtilisateurXmlService : IUtilisateurService
         finally { _verrou.Release(); }
     }
 
+    /// <summary>
+    /// Écrit la liste dans le fichier XML, puis met à jour le cache.
+    /// </summary>
     public async Task EnregistrerAsync(IEnumerable<Utilisateur> utilisateurs)
     {
         await _verrou.WaitAsync();
@@ -31,6 +40,9 @@ public class UtilisateurXmlService : IUtilisateurService
         finally { _verrou.Release(); }
     }
 
+    /// <summary>
+    /// Cherche un utilisateur par courriel sans tenir compte de la casse.
+    /// </summary>
     public async Task<Utilisateur?> ObtenirParCourrielAsync(string courriel)
     {
         List<Utilisateur> tous = await ChargerAsync();
@@ -38,6 +50,9 @@ public class UtilisateurXmlService : IUtilisateurService
             StringComparison.OrdinalIgnoreCase));
     }
 
+    /// <summary>
+    /// Lit le fichier au premier appel seulement, puis réutilise le cache.
+    /// </summary>
     private async Task<List<Utilisateur>> ObtenirCacheAsync()
     {
         if (_cache is null)

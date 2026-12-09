@@ -6,6 +6,9 @@ using NUnit.Framework;
 
 namespace AgenceTouristique.Tests.ViewModeles;
 
+/// <summary>
+/// Tests unitaires (ReservationsViewModelTests). Chaque test suit le modèle : préparer, agir, vérifier.
+/// </summary>
 [TestFixture]
 public class ReservationsViewModelTests
 {
@@ -22,6 +25,9 @@ public class ReservationsViewModelTests
     private Reservation _annulee = null!;
     private Reservation _autreUtilisateur = null!;
 
+    /// <summary>
+    /// Exécutée avant chaque test : crée de nouveaux faux services, les données et le ViewModel, pour que les tests restent indépendants.
+    /// </summary>
     [SetUp]
     public async Task Initialiser()
     {
@@ -48,6 +54,9 @@ public class ReservationsViewModelTests
         await _vm.ChargerCommand.ExecuterAsync();
     }
 
+    /// <summary>
+    /// Méthode d'aide : construit un objet de test.
+    /// </summary>
     private static Reservation Creer(string id, string utilisateurId, DateTime depart, int places,
         StatutReservation statut, DateTime dateReservation)
         => new()
@@ -56,6 +65,9 @@ public class ReservationsViewModelTests
             NombrePlaces = places, MontantTotal = places * 150m, Statut = statut, DateReservation = dateReservation
         };
 
+    /// <summary>
+    /// Test : charger ; affiche seulement les reservations de l utilisateur connecte.
+    /// </summary>
     [Test]
     public void Charger_AfficheSeulementLesReservationsDeLUtilisateurConnecte()
     {
@@ -63,6 +75,9 @@ public class ReservationsViewModelTests
         Assert.That(_vm.Reservations, Does.Not.Contain(_autreUtilisateur));
     }
 
+    /// <summary>
+    /// Test : charger ; renseigne la destination et trie les plus recentes d abord.
+    /// </summary>
     [Test]
     public void Charger_RenseigneLaDestinationEtTrieLesPlusRecentesDAbord()
     {
@@ -70,6 +85,9 @@ public class ReservationsViewModelTests
         Assert.That(_vm.Reservations.All(r => r.Destination == "Montréal, Québec"), Is.True);
     }
 
+    /// <summary>
+    /// Test : charger ; sans utilisateur connecte ; affiche un message.
+    /// </summary>
     [Test]
     public async Task Charger_SansUtilisateurConnecte_AfficheUnMessage()
     {
@@ -81,6 +99,9 @@ public class ReservationsViewModelTests
         Assert.That(_vm.MessageErreur, Does.Contain("connecté"));
     }
 
+    /// <summary>
+    /// Test : charger ; erreur de lecture xml ; affiche un message sans planter.
+    /// </summary>
     [Test]
     public async Task Charger_ErreurDeLectureXml_AfficheUnMessageSansPlanter()
     {
@@ -92,6 +113,9 @@ public class ReservationsViewModelTests
         Assert.That(_vm.EstOccupe, Is.False);
     }
 
+    /// <summary>
+    /// Test : annuler ; reservation future ; change le statut et remet les places.
+    /// </summary>
     [Test]
     public async Task Annuler_ReservationFuture_ChangeLeStatutEtRemetLesPlaces()
     {
@@ -104,6 +128,9 @@ public class ReservationsViewModelTests
         Assert.That(_dialogue.Messages, Has.Count.EqualTo(1));
     }
 
+    /// <summary>
+    /// Test : annuler ; enregistre les deux fichiers.
+    /// </summary>
     [Test]
     public async Task Annuler_EnregistreLesDeuxFichiers()
     {
@@ -114,6 +141,9 @@ public class ReservationsViewModelTests
         Assert.That(_reservations.Liste.Single(r => r.Id == "R001").Statut, Is.EqualTo(StatutReservation.Annulee));
     }
 
+    /// <summary>
+    /// Test : annuler ; ne touche que la reservation visee.
+    /// </summary>
     [Test]
     public async Task Annuler_NeToucheQueLaReservationVisee()
     {
@@ -123,6 +153,9 @@ public class ReservationsViewModelTests
         Assert.That(_passee.Statut, Is.EqualTo(StatutReservation.Confirmee));
     }
 
+    /// <summary>
+    /// Test : annuler ; deux fois ; refuse la seconde annulation.
+    /// </summary>
     [Test]
     public async Task Annuler_DeuxFois_RefuseLaSecondeAnnulation()
     {
@@ -137,6 +170,9 @@ public class ReservationsViewModelTests
     }
 
     // Le bouton est désactivé (CanExecute faux) : la commande ne s'exécute pas et rien n'est modifié.
+    /// <summary>
+    /// Test : annuler ; reservation deja annulee ; ne change rien.
+    /// </summary>
     [Test]
     public async Task Annuler_ReservationDejaAnnulee_NeChangeRien()
     {
@@ -147,6 +183,9 @@ public class ReservationsViewModelTests
         Assert.That(_reservations.NbEnregistrements, Is.EqualTo(0));
     }
 
+    /// <summary>
+    /// Test : annuler ; depart passe ; refuse l annulation.
+    /// </summary>
     [Test]
     public async Task Annuler_DepartPasse_RefuseLAnnulation()
     {
@@ -158,6 +197,9 @@ public class ReservationsViewModelTests
         Assert.That(_reservations.NbEnregistrements, Is.EqualTo(0));
     }
 
+    /// <summary>
+    /// Test : annuler ; reservation d un autre utilisateur ; est refusee.
+    /// </summary>
     [Test]
     public async Task Annuler_ReservationDUnAutreUtilisateur_EstRefusee()
     {
@@ -168,6 +210,9 @@ public class ReservationsViewModelTests
         Assert.That(_depart.PlacesDisponibles, Is.EqualTo(10));
     }
 
+    /// <summary>
+    /// Test : annuler ; confirmation refusee ; ne change rien.
+    /// </summary>
     [Test]
     public async Task Annuler_ConfirmationRefusee_NeChangeRien()
     {
@@ -180,6 +225,9 @@ public class ReservationsViewModelTests
         Assert.That(_reservations.NbEnregistrements, Is.EqualTo(0));
     }
 
+    /// <summary>
+    /// Test : annuler ; erreur d enregistrement ; restaure le statut et les places.
+    /// </summary>
     [Test]
     public async Task Annuler_ErreurDEnregistrement_RestaureLeStatutEtLesPlaces()
     {
@@ -193,6 +241,9 @@ public class ReservationsViewModelTests
         Assert.That(_vm.EstOccupe, Is.False);
     }
 
+    /// <summary>
+    /// Test : annuler ; notifie le changement de statut pour la vue.
+    /// </summary>
     [Test]
     public async Task Annuler_NotifieLeChangementDeStatutPourLaVue()
     {
@@ -205,6 +256,9 @@ public class ReservationsViewModelTests
     }
 
     // Bouton « Annuler » : actif seulement pour une réservation confirmée dont le départ est futur.
+    /// <summary>
+    /// Test : can execute ; depend du statut et de la date de depart.
+    /// </summary>
     [TestCase(StatutReservation.Confirmee, 2027, 3, 15, true)]
     [TestCase(StatutReservation.Confirmee, 2026, 12, 1, false)]   // départ passé
     [TestCase(StatutReservation.Confirmee, 2027, 1, 1, false)]    // départ aujourd'hui : plus futur
@@ -217,6 +271,9 @@ public class ReservationsViewModelTests
         Assert.That(_vm.AnnulerReservationCommand.CanExecute(r), Is.EqualTo(attendu));
     }
 
+    /// <summary>
+    /// Test : can execute ; sans parametre ; est faux.
+    /// </summary>
     [Test]
     public void CanExecute_SansParametre_EstFaux()
     {

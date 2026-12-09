@@ -99,4 +99,13 @@
     <adresse>123 rue holmes</adresse>
     <motDePasse>sidali12</motDePasse>
   </utilisateur>
+  <utilisateur id="U012">
+    <nom>Sid Ali</nom>
+    <prenom>Ichihc</prenom>
+    <courriel>asdfgh@gmail.com</courriel>
+    <age>18</age>
+    <telephone>123456789</telephone>
+    <adresse>1234 rue cvfgbghj</adresse>
+    <motDePasse>sidali12</motDePasse>
+  </utilisateur>
 </utilisateurs>

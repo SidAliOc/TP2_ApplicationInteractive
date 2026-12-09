@@ -5,8 +5,7 @@ using AgenceTouristique.Modeles.Xml;
 namespace AgenceTouristique.Maui.Services;
 
 /// <summary>
-/// Windows : lit/écrit directement les XML du projet (Resources/Raw/Data), un seul fichier par entité.
-/// Autres plateformes (Android) : copie initiale dans AppDataDirectory, car le projet n'y est pas accessible.
+/// Gère l'accès aux fichiers XML. Sous Windows on utilise les fichiers du projet ; ailleurs, une copie dans le dossier de données de l'application.
 /// </summary>
 internal static class StockageXml
 {
@@ -14,11 +13,17 @@ internal static class StockageXml
 
 #if WINDOWS
     // [CallerFilePath] = chemin de CE fichier .cs au moment de la compilation (aucun chemin écrit en dur)
+    /// <summary>
+    /// Calcule le dossier des données à partir de l'emplacement de ce fichier source (Windows).
+    /// </summary>
     private static string DossierSource([CallerFilePath] string cheminSource = "")
         => Path.GetFullPath(Path.Combine(
             Path.GetDirectoryName(cheminSource)!, "..", "Resources", "Raw", "Data"));
 #endif
 
+    /// <summary>
+    /// Retourne le chemin complet d'un fichier selon la plateforme.
+    /// </summary>
     public static string Chemin(string nomFichier)
     {
 #if WINDOWS
@@ -28,6 +33,9 @@ internal static class StockageXml
 #endif
     }
 
+    /// <summary>
+    /// Lit un fichier, en copiant d'abord la version initiale s'il n'existe pas.
+    /// </summary>
     public static async Task<string> LireAsync(string nomFichier)
     {
         string chemin = Chemin(nomFichier);
@@ -44,6 +52,9 @@ internal static class StockageXml
         }
     }
 
+    /// <summary>
+    /// Écrit le contenu en UTF-8 et convertit les erreurs d'accès en DonneesXmlException.
+    /// </summary>
     public static async Task EcrireAsync(string nomFichier, string contenu)
     {
         try
@@ -56,6 +67,9 @@ internal static class StockageXml
         }
     }
 
+    /// <summary>
+    /// Copie le fichier fourni avec l'application vers sa destination.
+    /// </summary>
     private static async Task CopierFichierInitialAsync(string nomFichier, string destination)
     {
         await using Stream source = await FileSystem.OpenAppPackageFileAsync($"{DossierPaquet}/{nomFichier}");

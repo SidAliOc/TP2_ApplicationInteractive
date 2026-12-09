@@ -1,5 +1,8 @@
 namespace AgenceTouristique.Modeles.Modeles;
 
+/// <summary>
+/// Compte d'un client de l'agence : identité, coordonnées et mot de passe (conservé en texte clair dans le XML).
+/// </summary>
 public class Utilisateur : ObjetObservable
 {
     private string _id = string.Empty;
